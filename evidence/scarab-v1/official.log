@@ -1,0 +1,233 @@
+[0;93m2026-12-19 14:36:51.284135203 [W:onnxruntime:Default, device_discovery.cc:325 DiscoverDevicesForPlatform] GPU device discovery failed: device_discovery.cc:92 ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
+00720cf72f7afbf732da6e19233bd272 CUDA 22843c35-4236-4971-bc3b-934fb0cddfc2/40960/b387361f-2abe-4fd3-b341-2f920dcd4aea/1
+{
+  "segment": "00720cf72f7afbf732da6e19233bd272",
+  "sha256": "962396e7909556af6a9c7bfb7ad6db01a8d2c8da0760379eb71efda004cb3548",
+  "checkpoint": "22843c35-4236-4971-bc3b-934fb0cddfc2/40960/b387361f-2abe-4fd3-b341-2f920dcd4aea/1",
+  "providers": [
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "frames": 981,
+  "skew_ms": 0.046458000724669546,
+  "traffic_convention": [
+    1,
+    0
+  ],
+  "action_t_s": [
+    0.3,
+    0.5
+  ],
+  "warmup": 132,
+  "replay_fps": 20.035300771529794,
+  "first_ms": 3124.000365030952,
+  "ort_ms_mean": 19.68136991487182,
+  "ort_ms_p50": 20.756527897901833,
+  "ort_ms_p95": 22.38906102720648,
+  "speed_mae_mps": 0.306357783738269,
+  "mean_xy_error_to_5s_m": 0.5416893098828031,
+  "mean_xy_error_at_2_5s_m": 0.886788987678676
+}
+0045b4fe97931624e169d500d6009784 CUDA 22843c35-4236-4971-bc3b-934fb0cddfc2/40960/b387361f-2abe-4fd3-b341-2f920dcd4aea/1
+{
+  "segment": "0045b4fe97931624e169d500d6009784",
+  "sha256": "962396e7909556af6a9c7bfb7ad6db01a8d2c8da0760379eb71efda004cb3548",
+  "checkpoint": "22843c35-4236-4971-bc3b-934fb0cddfc2/40960/b387361f-2abe-4fd3-b341-2f920dcd4aea/1",
+  "providers": [
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "frames": 981,
+  "skew_ms": 0.10186700092162937,
+  "traffic_convention": [
+    1,
+    0
+  ],
+  "action_t_s": [
+    0.3,
+    0.5
+  ],
+  "warmup": 132,
+  "replay_fps": 35.505021454906164,
+  "first_ms": 2261.9532509706914,
+  "ort_ms_mean": 3.693300070080937,
+  "ort_ms_p50": 3.150140051729977,
+  "ort_ms_p95": 4.398106620647013,
+  "speed_mae_mps": 0.31401289167582025,
+  "mean_xy_error_to_5s_m": 0.9933466936491355,
+  "mean_xy_error_at_2_5s_m": 1.3237143811149934
+}
+00448d37ea724f0b446a0f9f89d07b1d CUDA 22843c35-4236-4971-bc3b-934fb0cddfc2/40960/b387361f-2abe-4fd3-b341-2f920dcd4aea/1
+{
+  "segment": "00448d37ea724f0b446a0f9f89d07b1d",
+  "sha256": "962396e7909556af6a9c7bfb7ad6db01a8d2c8da0760379eb71efda004cb3548",
+  "checkpoint": "22843c35-4236-4971-bc3b-934fb0cddfc2/40960/b387361f-2abe-4fd3-b341-2f920dcd4aea/1",
+  "providers": [
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "frames": 981,
+  "skew_ms": 0.05379299909691326,
+  "traffic_convention": [
+    1,
+    0
+  ],
+  "action_t_s": [
+    0.3,
+    0.5
+  ],
+  "warmup": 132,
+  "replay_fps": 42.0043723308606,
+  "first_ms": 1698.458689963445,
+  "ort_ms_mean": 3.3734503371621294,
+  "ort_ms_p50": 3.3036440145224333,
+  "ort_ms_p95": 4.178055864758789,
+  "speed_mae_mps": 0.3280742952407751,
+  "mean_xy_error_to_5s_m": 0.8258033361123941,
+  "mean_xy_error_at_2_5s_m": 1.3051572110071439
+}
+01d433251685344f12e0a5a9d1bf0a76 CUDA 22843c35-4236-4971-bc3b-934fb0cddfc2/40960/b387361f-2abe-4fd3-b341-2f920dcd4aea/1
+{
+  "segment": "01d433251685344f12e0a5a9d1bf0a76",
+  "sha256": "962396e7909556af6a9c7bfb7ad6db01a8d2c8da0760379eb71efda004cb3548",
+  "checkpoint": "22843c35-4236-4971-bc3b-934fb0cddfc2/40960/b387361f-2abe-4fd3-b341-2f920dcd4aea/1",
+  "providers": [
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "frames": 981,
+  "skew_ms": 0.3044800250791013,
+  "traffic_convention": [
+    1,
+    0
+  ],
+  "action_t_s": [
+    0.3,
+    0.5
+  ],
+  "warmup": 132,
+  "replay_fps": 27.998643910076105,
+  "first_ms": 1702.177776955068,
+  "ort_ms_mean": 12.08629103452055,
+  "ort_ms_p50": 11.359649943187833,
+  "ort_ms_p95": 22.148156794719398,
+  "speed_mae_mps": 0.13863134927568033,
+  "mean_xy_error_to_5s_m": 0.495618847695706,
+  "mean_xy_error_at_2_5s_m": 0.6366733301512338
+}
+0035732b095159931ffcd153fdaa5f25 CUDA 22843c35-4236-4971-bc3b-934fb0cddfc2/40960/b387361f-2abe-4fd3-b341-2f920dcd4aea/1
+{
+  "segment": "0035732b095159931ffcd153fdaa5f25",
+  "sha256": "962396e7909556af6a9c7bfb7ad6db01a8d2c8da0760379eb71efda004cb3548",
+  "checkpoint": "22843c35-4236-4971-bc3b-934fb0cddfc2/40960/b387361f-2abe-4fd3-b341-2f920dcd4aea/1",
+  "providers": [
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "frames": 981,
+  "skew_ms": 0.9472400006416137,
+  "traffic_convention": [
+    1,
+    0
+  ],
+  "action_t_s": [
+    0.3,
+    0.5
+  ],
+  "warmup": 132,
+  "replay_fps": 43.57753128557372,
+  "first_ms": 1707.6160929864272,
+  "ort_ms_mean": 3.3533000961786357,
+  "ort_ms_p50": 3.241077996790409,
+  "ort_ms_p95": 4.14927878882736,
+  "speed_mae_mps": 0.17609270523076404,
+  "mean_xy_error_to_5s_m": 0.5363831362475358,
+  "mean_xy_error_at_2_5s_m": 0.7330275312166609
+}
+01d02c2e1ad5e6474a75efad3f3c06e4 CUDA 22843c35-4236-4971-bc3b-934fb0cddfc2/40960/b387361f-2abe-4fd3-b341-2f920dcd4aea/1
+{
+  "segment": "01d02c2e1ad5e6474a75efad3f3c06e4",
+  "sha256": "962396e7909556af6a9c7bfb7ad6db01a8d2c8da0760379eb71efda004cb3548",
+  "checkpoint": "22843c35-4236-4971-bc3b-934fb0cddfc2/40960/b387361f-2abe-4fd3-b341-2f920dcd4aea/1",
+  "providers": [
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "frames": 981,
+  "skew_ms": 0.43364500743336976,
+  "traffic_convention": [
+    1,
+    0
+  ],
+  "action_t_s": [
+    0.3,
+    0.5
+  ],
+  "warmup": 132,
+  "replay_fps": 42.93669342670411,
+  "first_ms": 1696.2618629913777,
+  "ort_ms_mean": 3.3222326698402562,
+  "ort_ms_p50": 3.2579259714111686,
+  "ort_ms_p95": 3.955707559362054,
+  "speed_mae_mps": 0.35481594314819753,
+  "mean_xy_error_to_5s_m": 0.7808177859807117,
+  "mean_xy_error_at_2_5s_m": 1.0850295413802478
+}
+013b8cfc82724377078149ab277005d3 CUDA 22843c35-4236-4971-bc3b-934fb0cddfc2/40960/b387361f-2abe-4fd3-b341-2f920dcd4aea/1
+{
+  "segment": "013b8cfc82724377078149ab277005d3",
+  "sha256": "962396e7909556af6a9c7bfb7ad6db01a8d2c8da0760379eb71efda004cb3548",
+  "checkpoint": "22843c35-4236-4971-bc3b-934fb0cddfc2/40960/b387361f-2abe-4fd3-b341-2f920dcd4aea/1",
+  "providers": [
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "frames": 981,
+  "skew_ms": 0.044583000089915004,
+  "traffic_convention": [
+    1,
+    0
+  ],
+  "action_t_s": [
+    0.3,
+    0.5
+  ],
+  "warmup": 132,
+  "replay_fps": 42.490457522458925,
+  "first_ms": 1701.6387400217354,
+  "ort_ms_mean": 3.371343161697961,
+  "ort_ms_p50": 3.316737012937665,
+  "ort_ms_p95": 4.164995229803026,
+  "speed_mae_mps": 0.6735768050295775,
+  "mean_xy_error_to_5s_m": 1.122007093510368,
+  "mean_xy_error_at_2_5s_m": 1.649511005346711
+}
+010be91c698aff5aa6203adaf31aea92 CUDA 22843c35-4236-4971-bc3b-934fb0cddfc2/40960/b387361f-2abe-4fd3-b341-2f920dcd4aea/1
+{
+  "segment": "010be91c698aff5aa6203adaf31aea92",
+  "sha256": "962396e7909556af6a9c7bfb7ad6db01a8d2c8da0760379eb71efda004cb3548",
+  "checkpoint": "22843c35-4236-4971-bc3b-934fb0cddfc2/40960/b387361f-2abe-4fd3-b341-2f920dcd4aea/1",
+  "providers": [
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "frames": 981,
+  "skew_ms": 0.31757800024934113,
+  "traffic_convention": [
+    1,
+    0
+  ],
+  "action_t_s": [
+    0.3,
+    0.5
+  ],
+  "warmup": 132,
+  "replay_fps": 42.332628353761045,
+  "first_ms": 1699.4752070168033,
+  "ort_ms_mean": 3.352792471075744,
+  "ort_ms_p50": 3.303242032416165,
+  "ort_ms_p95": 4.065633029676974,
+  "speed_mae_mps": 0.4556542024611551,
+  "mean_xy_error_to_5s_m": 1.0966575864828547,
+  "mean_xy_error_at_2_5s_m": 1.4903501588022898
+}

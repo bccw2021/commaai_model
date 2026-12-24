@@ -1,0 +1,195 @@
+{
+  "name": "Scarab-V2",
+  "onnx_sha256": "962396e7909556af6a9c7bfb7ad6db01a8d2c8da0760379eb71efda004cb3548",
+  "graph_sha256": "26ce25c15c7e00cb545fb04681695c76796ddcaacc27a9bd0967d50d29728a8a",
+  "model_checkpoint": "22843c35-4236-4971-bc3b-934fb0cddfc2/40960/b387361f-2abe-4fd3-b341-2f920dcd4aea/1",
+  "inputs": {
+    "new_img": [
+      "uint8",
+      [
+        2,
+        6,
+        128,
+        256
+      ]
+    ],
+    "desire": [
+      "float32",
+      [
+        8
+      ]
+    ],
+    "traffic_convention": [
+      "float32",
+      [
+        1,
+        2
+      ]
+    ],
+    "action_t": [
+      "float32",
+      [
+        1,
+        2
+      ]
+    ],
+    "state_img_q": [
+      "uint8",
+      [
+        2,
+        5,
+        6,
+        128,
+        256
+      ]
+    ],
+    "state_desire_q": [
+      "float32",
+      [
+        132,
+        1,
+        8
+      ]
+    ],
+    "state_feat_q": [
+      "float32",
+      [
+        128,
+        1,
+        512
+      ]
+    ]
+  },
+  "outputs": {
+    "outputs": [
+      "float32",
+      [
+        1,
+        2580
+      ]
+    ],
+    "next_state_img_q": [
+      "uint8",
+      [
+        2,
+        5,
+        6,
+        128,
+        256
+      ]
+    ],
+    "next_state_desire_q": [
+      "float32",
+      [
+        132,
+        1,
+        8
+      ]
+    ],
+    "next_state_feat_q": [
+      "float32",
+      [
+        128,
+        1,
+        512
+      ]
+    ]
+  },
+  "slices": {
+    "lane_lines": [
+      0,
+      528
+    ],
+    "lane_lines_prob": [
+      528,
+      536
+    ],
+    "road_edges": [
+      536,
+      800
+    ],
+    "meta": [
+      800,
+      855
+    ],
+    "desire_pred": [
+      855,
+      887
+    ],
+    "pose": [
+      887,
+      899
+    ],
+    "wide_from_device_euler": [
+      899,
+      905
+    ],
+    "road_transform": [
+      905,
+      917
+    ],
+    "plan": [
+      917,
+      1907
+    ],
+    "lead": [
+      1907,
+      2051
+    ],
+    "lead_prob": [
+      2051,
+      2054
+    ],
+    "desire_state": [
+      2054,
+      2062
+    ],
+    "action": [
+      2062,
+      2066
+    ],
+    "hidden_state": [
+      2066,
+      2578
+    ],
+    "pad": [
+      2578,
+      2580
+    ]
+  },
+  "nodes": 440,
+  "types": {
+    "Slice": 7,
+    "Unsqueeze": 7,
+    "Concat": 7,
+    "Reshape": 26,
+    "Gather": 7,
+    "ReduceMax": 1,
+    "Transpose": 20,
+    "Cast": 6,
+    "Sub": 1,
+    "Div": 1,
+    "Conv": 61,
+    "Gelu": 37,
+    "Mul": 29,
+    "Add": 67,
+    "ReduceMean": 3,
+    "Relu": 1,
+    "Sigmoid": 8,
+    "LayerNormalization": 33,
+    "Gemm": 42,
+    "GatherND": 1,
+    "MatMul": 42,
+    "Expand": 2,
+    "Split": 6,
+    "Squeeze": 15,
+    "Where": 5,
+    "Softmax": 5
+  },
+  "tensors": 451,
+  "verified_initializers": 351,
+  "trainable_tensors": 317,
+  "trainable_elements": 34296404,
+  "buffer_elements": 1567,
+  "safetensors_sha256": "eafa130466992a475cd83e9f92499c00367e3447763ca02d0986b01020eab538"
+}

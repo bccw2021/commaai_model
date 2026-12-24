@@ -1,0 +1,22 @@
+{
+  "sha": "c5c4d0cfc6f8cf38ce470ecc5f654cc7153348215bc8d359292359945b9bbb2a",
+  "history": "823c6a89f58f1d53b99f8ae2f25cddc5a09e912615229f7e5141a68f039597ef",
+  "params": 375910703,
+  "steps": 248,
+  "files": {
+    "full": "7583453e7564bb5438fd35be78cee1c954c4e78ec96f18dc64c7105e48372f7d",
+    "fixed": "34a924a9372279b1d205194f97cf67218b8a8163fdcb86594a09d8f93b4db061",
+    "learned": "4437f5f83b32e33fbe8835302f584010e3745589c9df193521e005efcabce96a",
+    "hidden": "1e6cd35e00f2dfebe2581a6e89b46235071da8122e586b1ceab8ff9b4aa64b8c",
+    "warm": "de481834eeefe81e842599ed5c491273fe8d2a9d8d324ef1305b4bd0804a7de6",
+    "repeat": "8aade9eb01ac3acbe530faa59109e748334ed46902c8bead444e3691455b042a",
+    "no_learning": "dd63de0ce49d04c9aaa54e2b42b3d9a9b3e8217c1b0dc124a65847f69b2af951",
+    "history": "6b23d9da5edd65c0cd28b33761159c034dc2706f5abe6ee6e1c9037185f09720"
+  },
+  "train": 31,
+  "val": 8,
+  "windows": 384,
+  "causal": true,
+  "gradients": true,
+  "sources_unchanged": true
+}

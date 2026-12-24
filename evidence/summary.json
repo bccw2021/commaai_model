@@ -1,0 +1,211 @@
+{
+  "drive": {
+    "segment": "2333e255f1de1fe83ea5975b24a3cc67",
+    "sha256": "962396e7909556af6a9c7bfb7ad6db01a8d2c8da0760379eb71efda004cb3548",
+    "checkpoint": "22843c35-4236-4971-bc3b-934fb0cddfc2/40960/b387361f-2abe-4fd3-b341-2f920dcd4aea/1",
+    "providers": [
+      "CUDAExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "frames": 960,
+    "skew_ms": 0.016718999972908932,
+    "traffic_convention": [
+      1,
+      0
+    ],
+    "action_t_s": [
+      0.3,
+      0.5
+    ],
+    "warmup": 132,
+    "replay_fps": 69.0681166039523,
+    "first_ms": 2443.880546023138,
+    "ort_ms_mean": 3.07357579200857,
+    "ort_ms_p50": 2.976779011078179,
+    "ort_ms_p95": 3.6316266225185245,
+    "speed_mae_mps": 0.24091473559670362,
+    "mean_xy_error_to_5s_m": 0.7888404371854819,
+    "mean_xy_error_at_2_5s_m": 1.097242368967626
+  },
+  "drive2": {
+    "segment": "0015e2f94f91f4ea43daf124f05fe861",
+    "sha256": "962396e7909556af6a9c7bfb7ad6db01a8d2c8da0760379eb71efda004cb3548",
+    "checkpoint": "22843c35-4236-4971-bc3b-934fb0cddfc2/40960/b387361f-2abe-4fd3-b341-2f920dcd4aea/1",
+    "providers": [
+      "CUDAExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "frames": 960,
+    "skew_ms": 0.11197699859621935,
+    "traffic_convention": [
+      1,
+      0
+    ],
+    "action_t_s": [
+      0.3,
+      0.5
+    ],
+    "warmup": 132,
+    "replay_fps": 43.26654350672403,
+    "first_ms": 2136.136222979985,
+    "ort_ms_mean": 3.077654062420499,
+    "ort_ms_p50": 2.9500420205295086,
+    "ort_ms_p95": 3.792650089599192,
+    "speed_mae_mps": 0.734423178917802,
+    "mean_xy_error_to_5s_m": 1.3759695213396204,
+    "mean_xy_error_at_2_5s_m": 2.036982948316865
+  },
+  "repeat_max_abs_plan": 0.0,
+  "repeat_max_abs_action": 0.0,
+  "world_30": {
+    "gpu": "NVIDIA GB10",
+    "torch": "2.12.1+cu130",
+    "segment": "2333e255f1de1fe83ea5975b24a3cc67",
+    "mode": "compiled",
+    "steps": 30,
+    "cfg": 2,
+    "batch": 1,
+    "prefill": 14,
+    "load_s": 6.842153500998393,
+    "encode_s": 0.24416267999913543,
+    "encoded_frames": 50,
+    "warmup": 2,
+    "samples": 34,
+    "mean_dit_s": 1.309794263999827,
+    "mean_decode_s": 0.005954244211726987,
+    "mean_s": 1.3157485082115539,
+    "median_s": 1.315558019443415,
+    "p95_s": 1.3507278930977917,
+    "fps": 0.7600236623937058,
+    "peak_allocated_gib": 3.9597978591918945
+  },
+  "world_15": {
+    "gpu": "NVIDIA GB10",
+    "torch": "2.12.1+cu130",
+    "segment": "2333e255f1de1fe83ea5975b24a3cc67",
+    "mode": "compiled",
+    "steps": 15,
+    "cfg": 2,
+    "batch": 1,
+    "prefill": 14,
+    "load_s": 6.988846684922464,
+    "encode_s": 0.25243117299396545,
+    "encoded_frames": 50,
+    "warmup": 2,
+    "samples": 34,
+    "mean_dit_s": 0.7442824316642467,
+    "mean_decode_s": 0.006260020559078411,
+    "mean_s": 0.750542452223325,
+    "median_s": 0.7536764130345546,
+    "p95_s": 0.7655591291608289,
+    "fps": 1.3323696708130355,
+    "peak_allocated_gib": 3.9597978591918945
+  },
+  "world_5": {
+    "gpu": "NVIDIA GB10",
+    "torch": "2.12.1+cu130",
+    "segment": "2333e255f1de1fe83ea5975b24a3cc67",
+    "mode": "compiled",
+    "steps": 5,
+    "cfg": 2,
+    "batch": 1,
+    "prefill": 14,
+    "load_s": 6.6577875529183075,
+    "encode_s": 0.2565775190014392,
+    "encoded_frames": 50,
+    "warmup": 2,
+    "samples": 34,
+    "mean_dit_s": 0.34110484625253934,
+    "mean_decode_s": 0.006103436212630614,
+    "mean_s": 0.34720828246517,
+    "median_s": 0.3477664074744098,
+    "p95_s": 0.35858200007933194,
+    "fps": 2.8801156265628958,
+    "peak_allocated_gib": 3.9597978591918945
+  },
+  "trajectories.mp4": {
+    "frames": 1640,
+    "fps": 20.0
+  },
+  "world.mp4": {
+    "frames": 36,
+    "fps": 5.0
+  },
+  "environment": {
+    "gpu": "NVIDIA GB10",
+    "capability": [
+      12,
+      1
+    ],
+    "platform": "aarch64",
+    "torch": "2.12.1+cu130",
+    "cuda": "13.0",
+    "cudnn": 92000,
+    "ort": "1.25.0",
+    "smoke_mse": [
+      100.88362121582031,
+      92.16941833496094,
+      81.85909271240234,
+      70.41481018066406,
+      58.4296875,
+      46.24736022949219,
+      34.48898696899414,
+      23.450565338134766,
+      14.004701614379883,
+      6.473677635192871
+    ],
+    "ort_providers": [
+      "CUDAExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "ort_node_counts": {
+      "CUDAExecutionProvider": 438,
+      "CPUExecutionProvider": 1
+    },
+    "cusparseLt_loaded": true,
+    "encoder": [
+      8,
+      32,
+      16,
+      32
+    ],
+    "decoder": [
+      8,
+      128,
+      256,
+      6
+    ]
+  },
+  "training": {
+    "device": "NVIDIA GB10",
+    "torch": "2.12.1+cu130",
+    "timm": "1.0.31",
+    "params": 15518082,
+    "batch_shape": [
+      4,
+      10,
+      24,
+      128,
+      256
+    ],
+    "frame_ids": [
+      160,
+      300,
+      480,
+      600
+    ],
+    "loss": [
+      0.2848014533519745,
+      0.13407158851623535,
+      0.05854460969567299,
+      0.040708791464567184,
+      0.03988662362098694,
+      0.032780930399894714,
+      0.024146387353539467,
+      0.018527960404753685,
+      0.015692254528403282,
+      0.013247140683233738
+    ],
+    "peak_gib": 1.6033692359924316
+  }
+}

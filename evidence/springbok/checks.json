@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "sha256": {
+    "best.pt": "db05be4fc5669158705924f25e2bb8456d6aeb71459a34923d43d3d4cad27ef0",
+    "last.pt": "a554c546996d8527e0fbb4f05ca0fec4b32eb7deeb90fd4c95f22f8f17c6d271",
+    "residual-td3.pt": "9319cefb29753c7b0c219f5d97e3d8a5f7a7e46e4f533d666d762bae139e45c6",
+    "temporal-control.pt": "3523cf74dc27b9af07f5ba4cf3e19e029ce345f3454f94d094afcb4118eec890"
+  },
+  "pretrain_updates": 186,
+  "matched_windows": 384,
+  "generated_frames": 72,
+  "layout": "NCHW",
+  "verified_rewards": 60,
+  "paired_reward_difference": -0.10910531589761341
+}

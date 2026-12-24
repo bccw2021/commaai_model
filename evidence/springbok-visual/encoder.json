@@ -1,0 +1,120 @@
+{
+  "source": "5598609db94054f811d176c6be946ac132905285082cf796a9d713045b32c893",
+  "guide": "eafa130466992a475cd83e9f92499c00367e3447763ca02d0986b01020eab538",
+  "train": [
+    "0015e2f94f91f4ea43daf124f05fe861",
+    "001fe1e53f1d0bb6652b01e10fe33513",
+    "004ab781e7af5f89bcdcdd056adfa822",
+    "004e356120ecf5d0a7c4e7cafdbdc4fc",
+    "005c5ae841cdf73096aa399309dd57fc",
+    "00a93dcf21a19536c6dd15d36450e15f",
+    "00ca2518124d445f646821a3ccbbefb5",
+    "00cb0bd20e97038445d984dcea18af07",
+    "00da8781440f9218c4d9185b42019950",
+    "00f4bb1d06f056ca8626ead68a498c19",
+    "011e5a324bfa6f44ededccb524b7f7f6",
+    "012ee680306d9bc60fd2918f7947ae28",
+    "014e1307e32d5e840ad1ee0bd194fc1b",
+    "01596da3bb1a94d58fa809fc434a7c4a",
+    "01626ec319b8bbc4723f71d7c0675f77",
+    "016adcfb8ffcd390b54edcc59d80a615",
+    "016e4c561aebdf164af8bfffd3d45ed6",
+    "017a81e0323650dca825b9bd6ea7ce6f",
+    "017e96ac25dd62433825d41f2b0a5873",
+    "0188ae6eb3750edf4efe27849308c862",
+    "019a6a2d4b1039c819415a5e80d0abd2",
+    "019eafe4ab957733cb43cd6b220c181e",
+    "01b487fe0c7db439e1595c9d69d46019",
+    "01b4f2ca8b5deb389d93c936d53b29e4",
+    "01d2eeebf8877924f818f5a6ac567059",
+    "01ef4dfbc240101e74accfcd7cb31b06",
+    "01fb0e88236e6ca78e4d0bdc619edd78",
+    "021dbafdf5aa1b1f4a2d1784c2a88cdc",
+    "02245d32ab556cf53efc55c8ed760bc5",
+    "026190ea895169c58c5b5fe9d2bc7f2e",
+    "0269f712e98a852bfdb177cbe36d5bd5"
+  ],
+  "epochs": 6,
+  "seed": 20261221,
+  "batch": 32,
+  "lr": [
+    4e-05,
+    0.00025,
+    0.0006
+  ],
+  "params": 349283072,
+  "steps_per_epoch": 62,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 1.3059502840042114,
+      "spatial": 0.5228687524795532,
+      "pooled": 0.554003119468689,
+      "task": 0.3859391212463379,
+      "grad": 0.782178521156311,
+      "elapsed_s": 28.087530057993717
+    },
+    {
+      "epoch": 2,
+      "loss": 1.2312350273132324,
+      "spatial": 0.49360790848731995,
+      "pooled": 0.523792028427124,
+      "task": 0.36191749572753906,
+      "grad": 0.5905243754386902,
+      "elapsed_s": 54.36781315295957
+    },
+    {
+      "epoch": 3,
+      "loss": 1.2402862310409546,
+      "spatial": 0.4990321695804596,
+      "pooled": 0.5243233442306519,
+      "task": 0.3666403889656067,
+      "grad": 0.5805227160453796,
+      "elapsed_s": 81.8521484559169
+    },
+    {
+      "epoch": 4,
+      "loss": 1.2123422622680664,
+      "spatial": 0.49641793966293335,
+      "pooled": 0.5180699229240417,
+      "task": 0.3467797040939331,
+      "grad": 0.5658153295516968,
+      "elapsed_s": 108.19189641193952
+    },
+    {
+      "epoch": 5,
+      "loss": 1.1960293054580688,
+      "spatial": 0.4937312602996826,
+      "pooled": 0.5110241770744324,
+      "task": 0.3393930494785309,
+      "grad": 0.5764224529266357,
+      "elapsed_s": 134.5672740569571
+    },
+    {
+      "epoch": 6,
+      "loss": 1.182063341140747,
+      "spatial": 0.4891386330127716,
+      "pooled": 0.5042425394058228,
+      "task": 0.3354237377643585,
+      "grad": 0.6124507784843445,
+      "elapsed_s": 160.924643122009
+    }
+  ],
+  "gradients": {
+    "encoder.stem.0.weight": 0.41058412194252014,
+    "encoder.stages.0.blocks.0.conv_dw.weight": 3.294872658443637e-05,
+    "encoder.stages.1.blocks.0.conv_dw.weight": 0.00012271567538846284,
+    "encoder.stages.2.blocks.0.conv_dw.weight": 0.00020678341388702393,
+    "encoder.stages.3.blocks.0.conv_dw.weight": 0.00041414907900616527,
+    "project.weight": 0.5078411102294922
+  },
+  "deltas": {
+    "encoder.stem.0.weight": 0.0025944896042346954,
+    "encoder.stages.0.blocks.0.conv_dw.weight": 0.0029254439286887646,
+    "encoder.stages.1.blocks.0.conv_dw.weight": 0.0035517956130206585,
+    "encoder.stages.2.blocks.0.conv_dw.weight": 0.005782959051430225,
+    "encoder.stages.3.blocks.0.conv_dw.weight": 0.005330976098775864,
+    "project.weight": 0.014077786356210709
+  },
+  "peak_gib": 13.311411380767822
+}

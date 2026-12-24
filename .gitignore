@@ -1,0 +1,14 @@
+.venv/
+.uv-cache/
+.ruff_cache/
+.cache/
+__pycache__/
+data/
+models/
+third_party/
+evidence/*.log
+evidence/ort_*.json
+*.npz
+*.mp4
+
+checkpoints/

@@ -1,0 +1,47 @@
+{
+  "revision": "aeb406feb114e2e230e3e4caab3ac635e04e3fee",
+  "snapshot": "/home/canpan_spark_1/.cache/huggingface/hub/datasets--commaai--comma5k/snapshots/aeb406feb114e2e230e3e4caab3ac635e04e3fee",
+  "expected": 4853,
+  "local_dirs": 49,
+  "absent_dirs": 4804,
+  "complete_six": 44,
+  "ready": 39,
+  "resolutions": {
+    "1928x1208": 37,
+    "1344x760": 2
+  },
+  "hashes_verified": 283,
+  "incomplete": {
+    "02245d32ab556cf53efc55c8ed760bc5": [
+      "thumbnail.jpg"
+    ],
+    "02259740eaa81377ab33c4de63d722e1": [
+      "fcamera.hevc",
+      "frame_info.safetensors",
+      "rlog.zst"
+    ],
+    "026190ea895169c58c5b5fe9d2bc7f2e": [
+      "thumbnail.jpg"
+    ],
+    "02698689e33c25f3c94030b9a3542269": [
+      "ecamera.hevc",
+      "frame_info.safetensors"
+    ],
+    "028bb655e4dedc9229943cc4578618d9": [
+      "frame_info.safetensors",
+      "localizer.safetensors",
+      "rlog.zst",
+      "thumbnail.jpg"
+    ]
+  },
+  "failed": {
+    "001774ef60cf6c43657cd317035fae58": "peak frame interval deviation 4.214 ms",
+    "002c388a95dba92f8a990e0cf5d259ea": "dual camera skew 49.871 ms",
+    "0043e339fe620e07b9c63ccdcb190792": "peak frame interval deviation 2.419 ms",
+    "00cc336c4bd634b927105c47bfb856ee": "peak frame interval deviation 2.133 ms",
+    "00f87d5f0b5da9ffb9a5e350af3d7ff9": "peak frame interval deviation 2.412 ms",
+    "013ed48e60769a57717cf1e0de5f746e": "peak frame interval deviation 2.147 ms",
+    "01cb3ca950554cab8e1cdf3543473079": "peak frame interval deviation 2.489 ms"
+  },
+  "unexpected": []
+}

@@ -1,0 +1,31 @@
+{
+  "source": "22843c35-4236-4971-bc3b-934fb0cddfc2/40960/b387361f-2abe-4fd3-b341-2f920dcd4aea/1",
+  "training_only": true,
+  "fields": {
+    "lane_lines": [
+      31,
+      250,
+      528
+    ],
+    "lane_lines_prob": [
+      31,
+      250,
+      8
+    ],
+    "road_edges": [
+      31,
+      250,
+      264
+    ],
+    "lead": [
+      31,
+      250,
+      144
+    ],
+    "lead_prob": [
+      31,
+      250,
+      3
+    ]
+  }
+}

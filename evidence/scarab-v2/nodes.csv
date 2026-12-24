@@ -1,0 +1,441 @@
+node,section,onnx_name,op,inputs,outputs,spec,python_line
+0,stream_inputs,node_slice_1,Slice,state_img_q val_3 val_7 val_3 val_3,slice_1,"uint8 (2, 4, 6, 128, 256)",32
+1,stream_inputs,node_unsqueeze,Unsqueeze,new_img val_3,unsqueeze,"uint8 (2, 1, 6, 128, 256)",35
+2,stream_inputs,node_cat,Concat,slice_1 unsqueeze,next_state_img_q,"uint8 (2, 5, 6, 128, 256)",38
+3,stream_inputs,node_view,Reshape,desire val_17,view,"float32 (1, 1, 8)",41
+4,stream_inputs,node_slice_2,Slice,state_desire_q val_3 val_7 val_27 val_3,slice_2,"float32 (131, 1, 8)",44
+5,stream_inputs,node_cat_1,Concat,slice_2 view,next_state_desire_q,"float32 (132, 1, 8)",47
+6,stream_inputs,node_select,Gather,next_state_img_q val_24,select,"uint8 (5, 6, 128, 256)",50
+7,stream_inputs,node_slice_3,Slice,select val_27 val_7 val_27 val_41,slice_3,"uint8 (2, 6, 128, 256)",53
+8,stream_inputs,node__unsafe_view,Reshape,slice_3 val_47,_unsafe_view,"uint8 (1, 12, 128, 256)",56
+9,stream_inputs,node_select_1,Gather,next_state_img_q val_0,select_1,"uint8 (5, 6, 128, 256)",59
+10,stream_inputs,node_slice_4,Slice,select_1 val_27 val_7 val_27 val_41,slice_4,"uint8 (2, 6, 128, 256)",62
+11,stream_inputs,node__unsafe_view_1,Reshape,slice_4 val_47,_unsafe_view_1,"uint8 (1, 12, 128, 256)",65
+12,stream_inputs,node_view_1,Reshape,next_state_desire_q val_71,view_1,"float32 (33, 4, 1, 8)",68
+13,stream_inputs,n0,ReduceMax,view_1 val_3,amax,"float32 (33, 1, 8)",71
+14,stream_inputs,node_transpose,Transpose,amax,transpose,"float32 (1, 33, 8)",74
+15,stream_inputs,node_slice_5,Slice,state_feat_q val_27 val_7 val_27 val_41,slice_5,"float32 (32, 1, 512)",77
+16,stream_inputs,node_transpose_1,Transpose,slice_5,transpose_1,"float32 (1, 32, 512)",80
+17,stream_inputs,node_view_2,Reshape,transpose_1 val_89,view_2,"float32 (1, 32, 1, 512)",83
+18,stream_inputs,node__to_copy,Cast,transpose,_to_copy,"float16 (1, 33, 8)",86
+19,stream_inputs,node__to_copy_1,Cast,view_2,_to_copy_1,"float16 (1, 32, 1, 512)",89
+20,stream_inputs,node__to_copy_2,Cast,traffic_convention,_to_copy_2,"float16 (1, 2)",92
+21,stream_inputs,node__to_copy_3,Cast,action_t,_to_copy_3,"float16 (1, 2)",95
+22,vision,node_cat_2,Concat,_unsafe_view _unsafe_view_1,cat_2,"uint8 (1, 24, 128, 256)",102
+23,vision,node__to_copy_4,Cast,cat_2,_to_copy_4,"float16 (1, 24, 128, 256)",105
+24,vision,node_sub,Sub,_to_copy_4 model.vision._mean,sub,"float16 (1, 24, 128, 256)",108
+25,vision,node_div,Div,sub model.vision._std,div,"float16 (1, 24, 128, 256)",111
+26,vision,node_conv2d,Conv,div model.vision.encoder.stem.0.reparam_conv.weight model.vision.encoder.stem.0.reparam_conv.bias,conv2d,"float16 (1, 64, 64, 128)",114
+27,vision,node_gelu,Gelu,conv2d,gelu,"float16 (1, 64, 64, 128)",117
+28,vision,node_conv2d_1,Conv,gelu model.vision.encoder.stem.1.reparam_conv.weight model.vision.encoder.stem.1.reparam_conv.bias,conv2d_1,"float16 (1, 64, 32, 64)",120
+29,vision,node_gelu_1,Gelu,conv2d_1,gelu_1,"float16 (1, 64, 32, 64)",123
+30,vision,node_conv2d_2,Conv,gelu_1 model.vision.encoder.stem.2.reparam_conv.weight model.vision.encoder.stem.2.reparam_conv.bias,conv2d_2,"float16 (1, 64, 32, 64)",126
+31,vision,node_gelu_2,Gelu,conv2d_2,gelu_2,"float16 (1, 64, 32, 64)",129
+32,vision,node_conv2d_3,Conv,gelu_2 model.vision.encoder.stages.0.blocks.0.token_mixer.reparam_conv.weight model.vision.encoder.stages.0.blocks.0.token_mixer.reparam_conv.bias,conv2d_3,"float16 (1, 64, 32, 64)",132
+33,vision,node_Conv_612,Conv,conv2d_3 model.vision.encoder.stages.0.blocks.0.mlp.conv.conv.weight model.vision.encoder.stages.0.blocks.0.mlp.conv.conv.weight_bias,getitem,"float16 (1, 64, 32, 64)",135
+34,vision,node_conv2d_5,Conv,getitem model.vision.encoder.stages.0.blocks.0.mlp.fc1.weight model.vision.encoder.stages.0.blocks.0.mlp.fc1.bias,conv2d_5,"float16 (1, 192, 32, 64)",138
+35,vision,node_gelu_3,Gelu,conv2d_5,gelu_3,"float16 (1, 192, 32, 64)",141
+36,vision,node_conv2d_6,Conv,gelu_3 model.vision.encoder.stages.0.blocks.0.mlp.fc2.weight model.vision.encoder.stages.0.blocks.0.mlp.fc2.bias,conv2d_6,"float16 (1, 64, 32, 64)",144
+37,vision,node_mul,Mul,conv2d_6 model.vision.encoder.stages.0.blocks.0.layer_scale.gamma,mul,"float16 (1, 64, 32, 64)",147
+38,vision,node_add,Add,conv2d_3 mul,add,"float16 (1, 64, 32, 64)",150
+39,vision,node_conv2d_7,Conv,add model.vision.encoder.stages.0.blocks.1.token_mixer.reparam_conv.weight model.vision.encoder.stages.0.blocks.1.token_mixer.reparam_conv.bias,conv2d_7,"float16 (1, 64, 32, 64)",153
+40,vision,node_Conv_614,Conv,conv2d_7 model.vision.encoder.stages.0.blocks.1.mlp.conv.conv.weight model.vision.encoder.stages.0.blocks.1.mlp.conv.conv.weight_bias,getitem_3,"float16 (1, 64, 32, 64)",156
+41,vision,node_conv2d_9,Conv,getitem_3 model.vision.encoder.stages.0.blocks.1.mlp.fc1.weight model.vision.encoder.stages.0.blocks.1.mlp.fc1.bias,conv2d_9,"float16 (1, 192, 32, 64)",159
+42,vision,node_gelu_4,Gelu,conv2d_9,gelu_4,"float16 (1, 192, 32, 64)",162
+43,vision,node_conv2d_10,Conv,gelu_4 model.vision.encoder.stages.0.blocks.1.mlp.fc2.weight model.vision.encoder.stages.0.blocks.1.mlp.fc2.bias,conv2d_10,"float16 (1, 64, 32, 64)",165
+44,vision,node_mul_1,Mul,conv2d_10 model.vision.encoder.stages.0.blocks.1.layer_scale.gamma,mul_1,"float16 (1, 64, 32, 64)",168
+45,vision,node_add_1,Add,conv2d_7 mul_1,add_1,"float16 (1, 64, 32, 64)",171
+46,vision,node_conv2d_11,Conv,add_1 model.vision.encoder.stages.1.downsample.proj.0.reparam_conv.weight model.vision.encoder.stages.1.downsample.proj.0.reparam_conv.bias,conv2d_11,"float16 (1, 128, 16, 32)",174
+47,vision,node_conv2d_12,Conv,conv2d_11 model.vision.encoder.stages.1.downsample.proj.1.reparam_conv.weight model.vision.encoder.stages.1.downsample.proj.1.reparam_conv.bias,conv2d_12,"float16 (1, 128, 16, 32)",177
+48,vision,node_gelu_5,Gelu,conv2d_12,gelu_5,"float16 (1, 128, 16, 32)",180
+49,vision,node_conv2d_13,Conv,gelu_5 model.vision.encoder.stages.1.blocks.0.token_mixer.reparam_conv.weight model.vision.encoder.stages.1.blocks.0.token_mixer.reparam_conv.bias,conv2d_13,"float16 (1, 128, 16, 32)",183
+50,vision,node_Conv_616,Conv,conv2d_13 model.vision.encoder.stages.1.blocks.0.mlp.conv.conv.weight model.vision.encoder.stages.1.blocks.0.mlp.conv.conv.weight_bias,getitem_6,"float16 (1, 128, 16, 32)",186
+51,vision,node_conv2d_15,Conv,getitem_6 model.vision.encoder.stages.1.blocks.0.mlp.fc1.weight model.vision.encoder.stages.1.blocks.0.mlp.fc1.bias,conv2d_15,"float16 (1, 384, 16, 32)",189
+52,vision,node_gelu_6,Gelu,conv2d_15,gelu_6,"float16 (1, 384, 16, 32)",192
+53,vision,node_conv2d_16,Conv,gelu_6 model.vision.encoder.stages.1.blocks.0.mlp.fc2.weight model.vision.encoder.stages.1.blocks.0.mlp.fc2.bias,conv2d_16,"float16 (1, 128, 16, 32)",195
+54,vision,node_mul_2,Mul,conv2d_16 model.vision.encoder.stages.1.blocks.0.layer_scale.gamma,mul_2,"float16 (1, 128, 16, 32)",198
+55,vision,node_add_2,Add,conv2d_13 mul_2,add_2,"float16 (1, 128, 16, 32)",201
+56,vision,node_conv2d_17,Conv,add_2 model.vision.encoder.stages.1.blocks.1.token_mixer.reparam_conv.weight model.vision.encoder.stages.1.blocks.1.token_mixer.reparam_conv.bias,conv2d_17,"float16 (1, 128, 16, 32)",204
+57,vision,node_Conv_618,Conv,conv2d_17 model.vision.encoder.stages.1.blocks.1.mlp.conv.conv.weight model.vision.encoder.stages.1.blocks.1.mlp.conv.conv.weight_bias,getitem_9,"float16 (1, 128, 16, 32)",207
+58,vision,node_conv2d_19,Conv,getitem_9 model.vision.encoder.stages.1.blocks.1.mlp.fc1.weight model.vision.encoder.stages.1.blocks.1.mlp.fc1.bias,conv2d_19,"float16 (1, 384, 16, 32)",210
+59,vision,node_gelu_7,Gelu,conv2d_19,gelu_7,"float16 (1, 384, 16, 32)",213
+60,vision,node_conv2d_20,Conv,gelu_7 model.vision.encoder.stages.1.blocks.1.mlp.fc2.weight model.vision.encoder.stages.1.blocks.1.mlp.fc2.bias,conv2d_20,"float16 (1, 128, 16, 32)",216
+61,vision,node_mul_3,Mul,conv2d_20 model.vision.encoder.stages.1.blocks.1.layer_scale.gamma,mul_3,"float16 (1, 128, 16, 32)",219
+62,vision,node_add_3,Add,conv2d_17 mul_3,add_3,"float16 (1, 128, 16, 32)",222
+63,vision,node_conv2d_21,Conv,add_3 model.vision.encoder.stages.2.downsample.proj.0.reparam_conv.weight model.vision.encoder.stages.2.downsample.proj.0.reparam_conv.bias,conv2d_21,"float16 (1, 256, 8, 16)",225
+64,vision,node_conv2d_22,Conv,conv2d_21 model.vision.encoder.stages.2.downsample.proj.1.reparam_conv.weight model.vision.encoder.stages.2.downsample.proj.1.reparam_conv.bias,conv2d_22,"float16 (1, 256, 8, 16)",228
+65,vision,node_gelu_8,Gelu,conv2d_22,gelu_8,"float16 (1, 256, 8, 16)",231
+66,vision,node_conv2d_23,Conv,gelu_8 model.vision.encoder.stages.2.blocks.0.token_mixer.reparam_conv.weight model.vision.encoder.stages.2.blocks.0.token_mixer.reparam_conv.bias,conv2d_23,"float16 (1, 256, 8, 16)",234
+67,vision,node_Conv_620,Conv,conv2d_23 model.vision.encoder.stages.2.blocks.0.mlp.conv.conv.weight model.vision.encoder.stages.2.blocks.0.mlp.conv.conv.weight_bias,getitem_12,"float16 (1, 256, 8, 16)",237
+68,vision,node_conv2d_25,Conv,getitem_12 model.vision.encoder.stages.2.blocks.0.mlp.fc1.weight model.vision.encoder.stages.2.blocks.0.mlp.fc1.bias,conv2d_25,"float16 (1, 768, 8, 16)",240
+69,vision,node_gelu_9,Gelu,conv2d_25,gelu_9,"float16 (1, 768, 8, 16)",243
+70,vision,node_conv2d_26,Conv,gelu_9 model.vision.encoder.stages.2.blocks.0.mlp.fc2.weight model.vision.encoder.stages.2.blocks.0.mlp.fc2.bias,conv2d_26,"float16 (1, 256, 8, 16)",246
+71,vision,node_mul_4,Mul,conv2d_26 model.vision.encoder.stages.2.blocks.0.layer_scale.gamma,mul_4,"float16 (1, 256, 8, 16)",249
+72,vision,node_add_4,Add,conv2d_23 mul_4,add_4,"float16 (1, 256, 8, 16)",252
+73,vision,node_conv2d_27,Conv,add_4 model.vision.encoder.stages.2.blocks.1.token_mixer.reparam_conv.weight model.vision.encoder.stages.2.blocks.1.token_mixer.reparam_conv.bias,conv2d_27,"float16 (1, 256, 8, 16)",255
+74,vision,node_Conv_622,Conv,conv2d_27 model.vision.encoder.stages.2.blocks.1.mlp.conv.conv.weight model.vision.encoder.stages.2.blocks.1.mlp.conv.conv.weight_bias,getitem_15,"float16 (1, 256, 8, 16)",258
+75,vision,node_conv2d_29,Conv,getitem_15 model.vision.encoder.stages.2.blocks.1.mlp.fc1.weight model.vision.encoder.stages.2.blocks.1.mlp.fc1.bias,conv2d_29,"float16 (1, 768, 8, 16)",261
+76,vision,node_gelu_10,Gelu,conv2d_29,gelu_10,"float16 (1, 768, 8, 16)",264
+77,vision,node_conv2d_30,Conv,gelu_10 model.vision.encoder.stages.2.blocks.1.mlp.fc2.weight model.vision.encoder.stages.2.blocks.1.mlp.fc2.bias,conv2d_30,"float16 (1, 256, 8, 16)",267
+78,vision,node_mul_5,Mul,conv2d_30 model.vision.encoder.stages.2.blocks.1.layer_scale.gamma,mul_5,"float16 (1, 256, 8, 16)",270
+79,vision,node_add_5,Add,conv2d_27 mul_5,add_5,"float16 (1, 256, 8, 16)",273
+80,vision,node_conv2d_31,Conv,add_5 model.vision.encoder.stages.2.blocks.2.token_mixer.reparam_conv.weight model.vision.encoder.stages.2.blocks.2.token_mixer.reparam_conv.bias,conv2d_31,"float16 (1, 256, 8, 16)",276
+81,vision,node_Conv_624,Conv,conv2d_31 model.vision.encoder.stages.2.blocks.2.mlp.conv.conv.weight model.vision.encoder.stages.2.blocks.2.mlp.conv.conv.weight_bias,getitem_18,"float16 (1, 256, 8, 16)",279
+82,vision,node_conv2d_33,Conv,getitem_18 model.vision.encoder.stages.2.blocks.2.mlp.fc1.weight model.vision.encoder.stages.2.blocks.2.mlp.fc1.bias,conv2d_33,"float16 (1, 768, 8, 16)",282
+83,vision,node_gelu_11,Gelu,conv2d_33,gelu_11,"float16 (1, 768, 8, 16)",285
+84,vision,node_conv2d_34,Conv,gelu_11 model.vision.encoder.stages.2.blocks.2.mlp.fc2.weight model.vision.encoder.stages.2.blocks.2.mlp.fc2.bias,conv2d_34,"float16 (1, 256, 8, 16)",288
+85,vision,node_mul_6,Mul,conv2d_34 model.vision.encoder.stages.2.blocks.2.layer_scale.gamma,mul_6,"float16 (1, 256, 8, 16)",291
+86,vision,node_add_6,Add,conv2d_31 mul_6,add_6,"float16 (1, 256, 8, 16)",294
+87,vision,node_conv2d_35,Conv,add_6 model.vision.encoder.stages.2.blocks.3.token_mixer.reparam_conv.weight model.vision.encoder.stages.2.blocks.3.token_mixer.reparam_conv.bias,conv2d_35,"float16 (1, 256, 8, 16)",297
+88,vision,node_Conv_626,Conv,conv2d_35 model.vision.encoder.stages.2.blocks.3.mlp.conv.conv.weight model.vision.encoder.stages.2.blocks.3.mlp.conv.conv.weight_bias,getitem_21,"float16 (1, 256, 8, 16)",300
+89,vision,node_conv2d_37,Conv,getitem_21 model.vision.encoder.stages.2.blocks.3.mlp.fc1.weight model.vision.encoder.stages.2.blocks.3.mlp.fc1.bias,conv2d_37,"float16 (1, 768, 8, 16)",303
+90,vision,node_gelu_12,Gelu,conv2d_37,gelu_12,"float16 (1, 768, 8, 16)",306
+91,vision,node_conv2d_38,Conv,gelu_12 model.vision.encoder.stages.2.blocks.3.mlp.fc2.weight model.vision.encoder.stages.2.blocks.3.mlp.fc2.bias,conv2d_38,"float16 (1, 256, 8, 16)",309
+92,vision,node_mul_7,Mul,conv2d_38 model.vision.encoder.stages.2.blocks.3.layer_scale.gamma,mul_7,"float16 (1, 256, 8, 16)",312
+93,vision,node_add_7,Add,conv2d_35 mul_7,add_7,"float16 (1, 256, 8, 16)",315
+94,vision,node_conv2d_39,Conv,add_7 model.vision.encoder.stages.2.blocks.4.token_mixer.reparam_conv.weight model.vision.encoder.stages.2.blocks.4.token_mixer.reparam_conv.bias,conv2d_39,"float16 (1, 256, 8, 16)",318
+95,vision,node_Conv_628,Conv,conv2d_39 model.vision.encoder.stages.2.blocks.4.mlp.conv.conv.weight model.vision.encoder.stages.2.blocks.4.mlp.conv.conv.weight_bias,getitem_24,"float16 (1, 256, 8, 16)",321
+96,vision,node_conv2d_41,Conv,getitem_24 model.vision.encoder.stages.2.blocks.4.mlp.fc1.weight model.vision.encoder.stages.2.blocks.4.mlp.fc1.bias,conv2d_41,"float16 (1, 768, 8, 16)",324
+97,vision,node_gelu_13,Gelu,conv2d_41,gelu_13,"float16 (1, 768, 8, 16)",327
+98,vision,node_conv2d_42,Conv,gelu_13 model.vision.encoder.stages.2.blocks.4.mlp.fc2.weight model.vision.encoder.stages.2.blocks.4.mlp.fc2.bias,conv2d_42,"float16 (1, 256, 8, 16)",330
+99,vision,node_mul_8,Mul,conv2d_42 model.vision.encoder.stages.2.blocks.4.layer_scale.gamma,mul_8,"float16 (1, 256, 8, 16)",333
+100,vision,node_add_8,Add,conv2d_39 mul_8,add_8,"float16 (1, 256, 8, 16)",336
+101,vision,node_conv2d_43,Conv,add_8 model.vision.encoder.stages.2.blocks.5.token_mixer.reparam_conv.weight model.vision.encoder.stages.2.blocks.5.token_mixer.reparam_conv.bias,conv2d_43,"float16 (1, 256, 8, 16)",339
+102,vision,node_Conv_630,Conv,conv2d_43 model.vision.encoder.stages.2.blocks.5.mlp.conv.conv.weight model.vision.encoder.stages.2.blocks.5.mlp.conv.conv.weight_bias,getitem_27,"float16 (1, 256, 8, 16)",342
+103,vision,node_conv2d_45,Conv,getitem_27 model.vision.encoder.stages.2.blocks.5.mlp.fc1.weight model.vision.encoder.stages.2.blocks.5.mlp.fc1.bias,conv2d_45,"float16 (1, 768, 8, 16)",345
+104,vision,node_gelu_14,Gelu,conv2d_45,gelu_14,"float16 (1, 768, 8, 16)",348
+105,vision,node_conv2d_46,Conv,gelu_14 model.vision.encoder.stages.2.blocks.5.mlp.fc2.weight model.vision.encoder.stages.2.blocks.5.mlp.fc2.bias,conv2d_46,"float16 (1, 256, 8, 16)",351
+106,vision,node_mul_9,Mul,conv2d_46 model.vision.encoder.stages.2.blocks.5.layer_scale.gamma,mul_9,"float16 (1, 256, 8, 16)",354
+107,vision,node_add_9,Add,conv2d_43 mul_9,add_9,"float16 (1, 256, 8, 16)",357
+108,vision,node_conv2d_47,Conv,add_9 model.vision.encoder.stages.3.downsample.proj.0.reparam_conv.weight model.vision.encoder.stages.3.downsample.proj.0.reparam_conv.bias,conv2d_47,"float16 (1, 512, 4, 8)",360
+109,vision,node_conv2d_48,Conv,conv2d_47 model.vision.encoder.stages.3.downsample.proj.1.reparam_conv.weight model.vision.encoder.stages.3.downsample.proj.1.reparam_conv.bias,conv2d_48,"float16 (1, 512, 4, 8)",363
+110,vision,node_gelu_15,Gelu,conv2d_48,gelu_15,"float16 (1, 512, 4, 8)",366
+111,vision,node_conv2d_49,Conv,gelu_15 model.vision.encoder.stages.3.blocks.0.token_mixer.reparam_conv.weight model.vision.encoder.stages.3.blocks.0.token_mixer.reparam_conv.bias,conv2d_49,"float16 (1, 512, 4, 8)",369
+112,vision,node_Conv_632,Conv,conv2d_49 model.vision.encoder.stages.3.blocks.0.mlp.conv.conv.weight model.vision.encoder.stages.3.blocks.0.mlp.conv.conv.weight_bias,getitem_30,"float16 (1, 512, 4, 8)",372
+113,vision,node_conv2d_51,Conv,getitem_30 model.vision.encoder.stages.3.blocks.0.mlp.fc1.weight model.vision.encoder.stages.3.blocks.0.mlp.fc1.bias,conv2d_51,"float16 (1, 1536, 4, 8)",375
+114,vision,node_gelu_16,Gelu,conv2d_51,gelu_16,"float16 (1, 1536, 4, 8)",378
+115,vision,node_conv2d_52,Conv,gelu_16 model.vision.encoder.stages.3.blocks.0.mlp.fc2.weight model.vision.encoder.stages.3.blocks.0.mlp.fc2.bias,conv2d_52,"float16 (1, 512, 4, 8)",381
+116,vision,node_mul_10,Mul,conv2d_52 model.vision.encoder.stages.3.blocks.0.layer_scale.gamma,mul_10,"float16 (1, 512, 4, 8)",384
+117,vision,node_add_10,Add,conv2d_49 mul_10,add_10,"float16 (1, 512, 4, 8)",387
+118,vision,node_conv2d_53,Conv,add_10 model.vision.encoder.stages.3.blocks.1.token_mixer.reparam_conv.weight model.vision.encoder.stages.3.blocks.1.token_mixer.reparam_conv.bias,conv2d_53,"float16 (1, 512, 4, 8)",390
+119,vision,node_Conv_634,Conv,conv2d_53 model.vision.encoder.stages.3.blocks.1.mlp.conv.conv.weight model.vision.encoder.stages.3.blocks.1.mlp.conv.conv.weight_bias,getitem_33,"float16 (1, 512, 4, 8)",393
+120,vision,node_conv2d_55,Conv,getitem_33 model.vision.encoder.stages.3.blocks.1.mlp.fc1.weight model.vision.encoder.stages.3.blocks.1.mlp.fc1.bias,conv2d_55,"float16 (1, 1536, 4, 8)",396
+121,vision,node_gelu_17,Gelu,conv2d_55,gelu_17,"float16 (1, 1536, 4, 8)",399
+122,vision,node_conv2d_56,Conv,gelu_17 model.vision.encoder.stages.3.blocks.1.mlp.fc2.weight model.vision.encoder.stages.3.blocks.1.mlp.fc2.bias,conv2d_56,"float16 (1, 512, 4, 8)",402
+123,vision,node_mul_11,Mul,conv2d_56 model.vision.encoder.stages.3.blocks.1.layer_scale.gamma,mul_11,"float16 (1, 512, 4, 8)",405
+124,vision,node_add_11,Add,conv2d_53 mul_11,add_11,"float16 (1, 512, 4, 8)",408
+125,vision,node_conv2d_57,Conv,add_11 model.vision.encoder.final_conv.reparam_conv.weight model.vision.encoder.final_conv.reparam_conv.bias,conv2d_57,"float16 (1, 1024, 4, 8)",411
+126,vision,node_mean,ReduceMean,conv2d_57 val_227,mean,"float16 (1, 1024, 1, 1)",414
+127,vision,node_conv2d_58,Conv,mean model.vision.encoder.final_conv.se.fc1.weight model.vision.encoder.final_conv.se.fc1.bias,conv2d_58,"float16 (1, 64, 1, 1)",417
+128,vision,node_relu,Relu,conv2d_58,relu,"float16 (1, 64, 1, 1)",420
+129,vision,node_conv2d_59,Conv,relu model.vision.encoder.final_conv.se.fc2.weight model.vision.encoder.final_conv.se.fc2.bias,conv2d_59,"float16 (1, 1024, 1, 1)",423
+130,vision,node_sigmoid,Sigmoid,conv2d_59,sigmoid,"float16 (1, 1024, 1, 1)",426
+131,vision,node_mul_12,Mul,conv2d_57 sigmoid,mul_12,"float16 (1, 1024, 4, 8)",429
+132,vision,node_gelu_18,Gelu,mul_12,gelu_18,"float16 (1, 1024, 4, 8)",432
+133,vision,node_conv2d_60,Conv,gelu_18 model.vision.encoder.head.fc.weight model.vision.encoder.head.fc.bias,conv2d_60,"float16 (1, 512, 4, 8)",435
+134,vision,node_mean_1,ReduceMean,conv2d_60 val_227,mean_1,"float16 (1, 512, 1, 1)",438
+135,vision,node_permute,Transpose,mean_1,permute,"float16 (1, 1, 1, 512)",441
+136,vision,node_view_3,Reshape,permute val_234,view_3,"float16 (1, 1, 512)",444
+137,append_features,node_unsqueeze_1,Unsqueeze,view_3 val_3,unsqueeze_1,"float16 (1, 1, 1, 512)",451
+138,append_features,node_cat_3,Concat,_to_copy_1 unsqueeze_1,cat_3,"float16 (1, 33, 1, 512)",454
+139,point_policy,node_mean_2,ReduceMean,view_3 val_3,mean_2,"float16 (1, 512)",461
+140,point_policy,node_layer_norm,LayerNormalization,mean_2 model.point_policy.summarizer.mlp1.norm.weight model.point_policy.summarizer.mlp1.norm.bias,layer_norm,"float16 (1, 512)",464
+141,point_policy,node_linear,Gemm,layer_norm model.point_policy.summarizer.mlp1.c_fc.weight,linear,"float16 (1, 1024)",467
+142,point_policy,node_gelu_19,Gelu,linear,gelu_19,"float16 (1, 1024)",470
+143,point_policy,node_linear_1,Gemm,gelu_19 model.point_policy.summarizer.mlp1.c_proj.weight,linear_1,"float16 (1, 512)",473
+144,point_policy,node_add_12,Add,linear_1 mean_2,add_12,"float16 (1, 512)",476
+145,point_policy,node_layer_norm_1,LayerNormalization,add_12 model.point_policy.summarizer.mlp2.norm.weight model.point_policy.summarizer.mlp2.norm.bias,layer_norm_1,"float16 (1, 512)",479
+146,point_policy,node_linear_2,Gemm,layer_norm_1 model.point_policy.summarizer.mlp2.c_fc.weight,linear_2,"float16 (1, 1024)",482
+147,point_policy,node_gelu_20,Gelu,linear_2,gelu_20,"float16 (1, 1024)",485
+148,point_policy,node_linear_3,Gemm,gelu_20 model.point_policy.summarizer.mlp2.c_proj.weight,linear_3,"float16 (1, 512)",488
+149,point_policy,node_add_13,Add,linear_3 add_12,add_13,"float16 (1, 512)",491
+150,point_policy,node_linear_4,Gemm,add_13 model.point_policy.hydra.final_layer.lane_lines.weight model.point_policy.hydra.final_layer.lane_lines.bias,linear_4,"float16 (1, 528)",494
+151,point_policy,node_linear_5,Gemm,add_13 model.point_policy.hydra.final_layer.lane_lines_prob.weight model.point_policy.hydra.final_layer.lane_lines_prob.bias,linear_5,"float16 (1, 8)",497
+152,point_policy,node_linear_6,Gemm,add_13 model.point_policy.hydra.final_layer.road_edges.weight model.point_policy.hydra.final_layer.road_edges.bias,linear_6,"float16 (1, 264)",500
+153,point_policy,node_linear_7,Gemm,add_13 model.point_policy.hydra.final_layer.meta.weight model.point_policy.hydra.final_layer.meta.bias,linear_7,"float16 (1, 55)",503
+154,point_policy,node_linear_8,Gemm,add_13 model.point_policy.hydra.final_layer.desire_pred.weight model.point_policy.hydra.final_layer.desire_pred.bias,linear_8,"float16 (1, 32)",506
+155,point_policy,node_linear_9,Gemm,add_13 model.point_policy.hydra.final_layer.road_transform.weight model.point_policy.hydra.final_layer.road_transform.bias,linear_9,"float16 (1, 12)",509
+156,point_policy,node_linear_10,Gemm,add_13 model.point_policy.hydra.final_layer.wide_from_device_euler.weight model.point_policy.hydra.final_layer.wide_from_device_euler.bias,linear_10,"float16 (1, 6)",512
+157,point_policy,node_layer_norm_2,LayerNormalization,add_13 model.point_policy.hydra.head_mlp.pose.norm.weight model.point_policy.hydra.head_mlp.pose.norm.bias,layer_norm_2,"float16 (1, 512)",515
+158,point_policy,node_linear_11,Gemm,layer_norm_2 model.point_policy.hydra.head_mlp.pose.c_fc.weight,linear_11,"float16 (1, 1024)",518
+159,point_policy,node_gelu_21,Gelu,linear_11,gelu_21,"float16 (1, 1024)",521
+160,point_policy,node_linear_12,Gemm,gelu_21 model.point_policy.hydra.head_mlp.pose.c_proj.weight,linear_12,"float16 (1, 512)",524
+161,point_policy,node_add_14,Add,linear_12 add_13,add_14,"float16 (1, 512)",527
+162,point_policy,node_linear_13,Gemm,add_14 model.point_policy.hydra.final_layer.pose.weight model.point_policy.hydra.final_layer.pose.bias,linear_13,"float16 (1, 12)",530
+163,point_policy,node_mul_13,Mul,linear_13 model.point_policy.hydra.scale_layer.pose.scale,mul_13,"float16 (1, 12)",533
+164,history,node_unsqueeze_2,Unsqueeze,_to_copy_2 val_3,unsqueeze_2,"float16 (1, 1, 2)",540
+165,history,node_unsqueeze_3,Unsqueeze,_to_copy_3 val_3,unsqueeze_3,"float16 (1, 1, 2)",543
+166,history,node_Transpose_237,Transpose,cat_3,val_243,"float16 (33, 1, 1, 512)",546
+167,history,node_GatherND_244,GatherND,val_243 val_249,val_250,"float16 (9, 1, 1, 512)",549
+168,history,node_index,Transpose,val_250,index,"float16 (1, 9, 1, 512)",552
+169,history,node_select_2,Gather,unsqueeze_2 val_251,select_2,"float16 (1, 2)",555
+170,history,node_select_3,Gather,unsqueeze_3 val_251,select_3,"float16 (1, 2)",558
+171,off_condition,node_layer_norm_3,LayerNormalization,index model.off_policy.temporal_summarizer.mlp1.norm.weight model.off_policy.temporal_summarizer.mlp1.norm.bias,layer_norm_3,"float16 (1, 9, 1, 512)",565
+172,off_condition,node_linear_14,MatMul,layer_norm_3 val_254,linear_14,"float16 (1, 9, 1, 1024)",568
+173,off_condition,node_gelu_22,Gelu,linear_14,gelu_22,"float16 (1, 9, 1, 1024)",571
+174,off_condition,node_linear_15,MatMul,gelu_22 val_255,linear_15,"float16 (1, 9, 1, 512)",574
+175,off_condition,node_add_15,Add,linear_15 index,add_15,"float16 (1, 9, 1, 512)",577
+176,off_condition,node_layer_norm_4,LayerNormalization,add_15 model.off_policy.temporal_summarizer.mlp2.norm.weight model.off_policy.temporal_summarizer.mlp2.norm.bias,layer_norm_4,"float16 (1, 9, 1, 512)",580
+177,off_condition,node_linear_16,MatMul,layer_norm_4 val_258,linear_16,"float16 (1, 9, 1, 1024)",583
+178,off_condition,node_gelu_23,Gelu,linear_16,gelu_23,"float16 (1, 9, 1, 1024)",586
+179,off_condition,node_linear_17,MatMul,gelu_23 val_259,linear_17,"float16 (1, 9, 1, 512)",589
+180,off_condition,node_add_16,Add,linear_17 add_15,add_16,"float16 (1, 9, 1, 512)",592
+181,off_condition,node_view_4,Reshape,add_16 val_264,view_4,"float16 (1, 9, 512)",595
+182,off_condition,node_index_select,Gather,_to_copy val_267,index_select,"float16 (1, 225, 8)",598
+183,off_condition,node_view_5,Reshape,index_select val_272,view_5,"float16 (1, 9, 200)",601
+184,off_condition,node_MatMul_264,MatMul,view_5 val_273,val_274,"float16 (1, 9, 512)",604
+185,off_condition,node_linear_18,Add,val_274 model.off_policy.temporal_summarizer.desire_encoder.net.0.bias,linear_18,"float16 (1, 9, 512)",607
+186,off_condition,node_Sigmoid_265,Sigmoid,linear_18,val_275,"float16 (1, 9, 512)",610
+187,off_condition,node_silu,Mul,linear_18 val_275,silu,"float16 (1, 9, 512)",613
+188,off_condition,node_linear_19,MatMul,silu val_276,linear_19,"float16 (1, 9, 512)",616
+189,off_condition,node_Unsqueeze_268,Unsqueeze,linear_19 val_277,val_278,"float16 (1, 9, 1, 512)",619
+190,off_condition,node_Expand_270,Expand,val_278 val_279,val_280,"float16 (1, 9, 1, 512)",622
+191,off_condition,node_repeat_interleave,Reshape,val_280 val_284,repeat_interleave,"float16 (1, 9, 512)",625
+192,off_condition,node_linear_20,Gemm,select_2 model.off_policy.temporal_summarizer.traffic_encoder.net.0.weight model.off_policy.temporal_summarizer.traffic_encoder.net.0.bias,linear_20,"float16 (1, 512)",628
+193,off_condition,node_Sigmoid_275,Sigmoid,linear_20,val_285,"float16 (1, 512)",631
+194,off_condition,node_silu_1,Mul,linear_20 val_285,silu_1,"float16 (1, 512)",634
+195,off_condition,node_linear_21,Gemm,silu_1 model.off_policy.temporal_summarizer.traffic_encoder.net.2.weight,linear_21,"float16 (1, 512)",637
+196,off_condition,node_view_6,Reshape,linear_21 val_234,view_6,"float16 (1, 1, 512)",640
+197,off_condition,node_linear_22,Gemm,select_3 model.off_policy.temporal_summarizer.action_t_encoder.net.0.weight model.off_policy.temporal_summarizer.action_t_encoder.net.0.bias,linear_22,"float16 (1, 512)",643
+198,off_condition,node_Sigmoid_281,Sigmoid,linear_22,val_291,"float16 (1, 512)",646
+199,off_condition,node_silu_2,Mul,linear_22 val_291,silu_2,"float16 (1, 512)",649
+200,off_condition,node_linear_23,Gemm,silu_2 model.off_policy.temporal_summarizer.action_t_encoder.net.2.weight,linear_23,"float16 (1, 512)",652
+201,off_condition,node_view_7,Reshape,linear_23 val_234,view_7,"float16 (1, 1, 512)",655
+202,off_condition,node_add_18,Add,view_4 view_9,add_18,"float16 (1, 9, 512)",658
+203,off_condition,node_add_19,Add,add_18 repeat_interleave,add_19,"float16 (1, 9, 512)",661
+204,off_condition,node_add_20,Add,add_19 view_6,add_20,"float16 (1, 9, 512)",664
+205,off_condition,node_add_21,Add,add_20 view_7,add_21,"float16 (1, 9, 512)",667
+206,off_transformer_0,node_layer_norm_5,LayerNormalization,add_21 model.off_policy.temporal_summarizer.transformer.layers.0.attention.norm.weight model.off_policy.temporal_summarizer.transformer.layers.0.attention.norm.bias,layer_norm_5,"float16 (1, 9, 512)",674
+207,off_transformer_0,node_MatMul_303,MatMul,layer_norm_5 val_314,val_315,"float16 (1, 9, 1536)",677
+208,off_transformer_0,node_linear_24,Add,val_315 model.off_policy.temporal_summarizer.transformer.layers.0.attention.c_attn.bias,linear_24,"float16 (1, 9, 1536)",680
+209,off_transformer_0,node_view_10,Reshape,linear_24 val_322,view_10,"float16 (1, 9, 3, 8, 64)",683
+210,off_transformer_0,node_permute_1,Transpose,view_10,permute_1,"float16 (3, 1, 8, 9, 64)",686
+211,off_transformer_0,node_Split_561,Split,permute_1,split_split_0 split_split_1 split_split_2,"float16 (1, 1, 8, 9, 64) | float16 (1, 1, 8, 9, 64) | float16 (1, 1, 8, 9, 64)",689
+212,off_transformer_0,node_squeeze,Squeeze,split_split_0 val_27,squeeze,"float16 (1, 8, 9, 64)",694
+213,off_transformer_0,node_squeeze_1,Squeeze,split_split_1 val_27,squeeze_1,"float16 (1, 8, 9, 64)",697
+214,off_transformer_0,node_squeeze_2,Squeeze,split_split_2 val_27,squeeze_2,"float16 (1, 8, 9, 64)",700
+215,off_transformer_0,node_layer_norm_6,LayerNormalization,squeeze model.off_policy.temporal_summarizer.transformer.layers.0.attention.q_norm.weight model.off_policy.temporal_summarizer.transformer.layers.0.attention.q_norm.bias,layer_norm_6,"float16 (1, 8, 9, 64)",703
+216,off_transformer_0,node_layer_norm_7,LayerNormalization,squeeze_1 model.off_policy.temporal_summarizer.transformer.layers.0.attention.k_norm.weight model.off_policy.temporal_summarizer.transformer.layers.0.attention.k_norm.bias,layer_norm_7,"float16 (1, 8, 9, 64)",706
+217,off_transformer_0,node_transpose_2,Transpose,layer_norm_7,transpose_2,"float16 (1, 8, 64, 9)",709
+218,off_transformer_0,node_matmul,MatMul,layer_norm_6 transpose_2,matmul,"float16 (1, 8, 9, 9)",712
+219,off_transformer_0,node_mul_14,Mul,matmul scalar_tensor_default,mul_14,"float16 (1, 8, 9, 9)",715
+220,off_transformer_0,node_masked_fill,Where,bitwise_not val_330 mul_14,masked_fill,"float16 (1, 8, 9, 9)",718
+221,off_transformer_0,node_softmax,Softmax,masked_fill,softmax,"float16 (1, 8, 9, 9)",721
+222,off_transformer_0,node_matmul_1,MatMul,softmax squeeze_2,matmul_1,"float16 (1, 8, 9, 64)",724
+223,off_transformer_0,node_transpose_3,Transpose,matmul_1,transpose_3,"float16 (1, 9, 8, 64)",727
+224,off_transformer_0,node__unsafe_view_2,Reshape,transpose_3 val_264,_unsafe_view_2,"float16 (1, 9, 512)",730
+225,off_transformer_0,node_MatMul_321,MatMul,_unsafe_view_2 val_336,val_337,"float16 (1, 9, 512)",733
+226,off_transformer_0,node_linear_25,Add,val_337 model.off_policy.temporal_summarizer.transformer.layers.0.attention.c_proj.bias,linear_25,"float16 (1, 9, 512)",736
+227,off_transformer_0,node_add_22,Add,add_21 linear_25,add_22,"float16 (1, 9, 512)",739
+228,off_transformer_0,node_layer_norm_8,LayerNormalization,add_22 model.off_policy.temporal_summarizer.transformer.layers.0.mlp.norm.weight model.off_policy.temporal_summarizer.transformer.layers.0.mlp.norm.bias,layer_norm_8,"float16 (1, 9, 512)",742
+229,off_transformer_0,node_MatMul_323,MatMul,layer_norm_8 val_340,val_341,"float16 (1, 9, 1024)",745
+230,off_transformer_0,node_linear_26,Add,val_341 model.off_policy.temporal_summarizer.transformer.layers.0.mlp.c_fc.bias,linear_26,"float16 (1, 9, 1024)",748
+231,off_transformer_0,node_gelu_24,Gelu,linear_26,gelu_24,"float16 (1, 9, 1024)",751
+232,off_transformer_0,node_MatMul_325,MatMul,gelu_24 val_342,val_343,"float16 (1, 9, 512)",754
+233,off_transformer_0,node_linear_27,Add,val_343 model.off_policy.temporal_summarizer.transformer.layers.0.mlp.c_proj.bias,linear_27,"float16 (1, 9, 512)",757
+234,off_transformer_0,node_add_23,Add,add_22 linear_27,add_23,"float16 (1, 9, 512)",760
+235,off_transformer_1,node_layer_norm_9,LayerNormalization,add_23 model.off_policy.temporal_summarizer.transformer.layers.1.attention.norm.weight model.off_policy.temporal_summarizer.transformer.layers.1.attention.norm.bias,layer_norm_9,"float16 (1, 9, 512)",767
+236,off_transformer_1,node_MatMul_327,MatMul,layer_norm_9 val_346,val_347,"float16 (1, 9, 1536)",770
+237,off_transformer_1,node_linear_28,Add,val_347 model.off_policy.temporal_summarizer.transformer.layers.1.attention.c_attn.bias,linear_28,"float16 (1, 9, 1536)",773
+238,off_transformer_1,node_view_11,Reshape,linear_28 val_322,view_11,"float16 (1, 9, 3, 8, 64)",776
+239,off_transformer_1,node_permute_2,Transpose,view_11,permute_2,"float16 (3, 1, 8, 9, 64)",779
+240,off_transformer_1,node_Split_567,Split,permute_2,split_1_split_0 split_1_split_1 split_1_split_2,"float16 (1, 1, 8, 9, 64) | float16 (1, 1, 8, 9, 64) | float16 (1, 1, 8, 9, 64)",782
+241,off_transformer_1,node_squeeze_3,Squeeze,split_1_split_0 val_27,squeeze_3,"float16 (1, 8, 9, 64)",787
+242,off_transformer_1,node_squeeze_4,Squeeze,split_1_split_1 val_27,squeeze_4,"float16 (1, 8, 9, 64)",790
+243,off_transformer_1,node_squeeze_5,Squeeze,split_1_split_2 val_27,squeeze_5,"float16 (1, 8, 9, 64)",793
+244,off_transformer_1,node_layer_norm_10,LayerNormalization,squeeze_3 model.off_policy.temporal_summarizer.transformer.layers.1.attention.q_norm.weight model.off_policy.temporal_summarizer.transformer.layers.1.attention.q_norm.bias,layer_norm_10,"float16 (1, 8, 9, 64)",796
+245,off_transformer_1,node_layer_norm_11,LayerNormalization,squeeze_4 model.off_policy.temporal_summarizer.transformer.layers.1.attention.k_norm.weight model.off_policy.temporal_summarizer.transformer.layers.1.attention.k_norm.bias,layer_norm_11,"float16 (1, 8, 9, 64)",799
+246,off_transformer_1,node_transpose_4,Transpose,layer_norm_11,transpose_4,"float16 (1, 8, 64, 9)",802
+247,off_transformer_1,node_matmul_2,MatMul,layer_norm_10 transpose_4,matmul_2,"float16 (1, 8, 9, 9)",805
+248,off_transformer_1,node_mul_15,Mul,matmul_2 scalar_tensor_default,mul_15,"float16 (1, 8, 9, 9)",808
+249,off_transformer_1,node_masked_fill_1,Where,bitwise_not val_330 mul_15,masked_fill_1,"float16 (1, 8, 9, 9)",811
+250,off_transformer_1,node_softmax_1,Softmax,masked_fill_1,softmax_1,"float16 (1, 8, 9, 9)",814
+251,off_transformer_1,node_matmul_3,MatMul,softmax_1 squeeze_5,matmul_3,"float16 (1, 8, 9, 64)",817
+252,off_transformer_1,node_transpose_5,Transpose,matmul_3,transpose_5,"float16 (1, 9, 8, 64)",820
+253,off_transformer_1,node__unsafe_view_3,Reshape,transpose_5 val_264,_unsafe_view_3,"float16 (1, 9, 512)",823
+254,off_transformer_1,node_MatMul_342,MatMul,_unsafe_view_3 val_365,val_366,"float16 (1, 9, 512)",826
+255,off_transformer_1,node_linear_29,Add,val_366 model.off_policy.temporal_summarizer.transformer.layers.1.attention.c_proj.bias,linear_29,"float16 (1, 9, 512)",829
+256,off_transformer_1,node_add_24,Add,add_23 linear_29,add_24,"float16 (1, 9, 512)",832
+257,off_transformer_1,node_layer_norm_12,LayerNormalization,add_24 model.off_policy.temporal_summarizer.transformer.layers.1.mlp.norm.weight model.off_policy.temporal_summarizer.transformer.layers.1.mlp.norm.bias,layer_norm_12,"float16 (1, 9, 512)",835
+258,off_transformer_1,node_MatMul_344,MatMul,layer_norm_12 val_369,val_370,"float16 (1, 9, 1024)",838
+259,off_transformer_1,node_linear_30,Add,val_370 model.off_policy.temporal_summarizer.transformer.layers.1.mlp.c_fc.bias,linear_30,"float16 (1, 9, 1024)",841
+260,off_transformer_1,node_gelu_25,Gelu,linear_30,gelu_25,"float16 (1, 9, 1024)",844
+261,off_transformer_1,node_MatMul_346,MatMul,gelu_25 val_371,val_372,"float16 (1, 9, 512)",847
+262,off_transformer_1,node_linear_31,Add,val_372 model.off_policy.temporal_summarizer.transformer.layers.1.mlp.c_proj.bias,linear_31,"float16 (1, 9, 512)",850
+263,off_transformer_1,node_add_25,Add,add_24 linear_31,add_25,"float16 (1, 9, 512)",853
+264,off_transformer_2,node_layer_norm_13,LayerNormalization,add_25 model.off_policy.temporal_summarizer.transformer.layers.2.attention.norm.weight model.off_policy.temporal_summarizer.transformer.layers.2.attention.norm.bias,layer_norm_13,"float16 (1, 9, 512)",860
+265,off_transformer_2,node_MatMul_348,MatMul,layer_norm_13 val_375,val_376,"float16 (1, 9, 1536)",863
+266,off_transformer_2,node_linear_32,Add,val_376 model.off_policy.temporal_summarizer.transformer.layers.2.attention.c_attn.bias,linear_32,"float16 (1, 9, 1536)",866
+267,off_transformer_2,node_view_12,Reshape,linear_32 val_322,view_12,"float16 (1, 9, 3, 8, 64)",869
+268,off_transformer_2,node_permute_3,Transpose,view_12,permute_3,"float16 (3, 1, 8, 9, 64)",872
+269,off_transformer_2,node_Split_573,Split,permute_3,split_2_split_0 split_2_split_1 split_2_split_2,"float16 (1, 1, 8, 9, 64) | float16 (1, 1, 8, 9, 64) | float16 (1, 1, 8, 9, 64)",875
+270,off_transformer_2,node_squeeze_6,Squeeze,split_2_split_0 val_27,squeeze_6,"float16 (1, 8, 9, 64)",880
+271,off_transformer_2,node_squeeze_7,Squeeze,split_2_split_1 val_27,squeeze_7,"float16 (1, 8, 9, 64)",883
+272,off_transformer_2,node_squeeze_8,Squeeze,split_2_split_2 val_27,squeeze_8,"float16 (1, 8, 9, 64)",886
+273,off_transformer_2,node_layer_norm_14,LayerNormalization,squeeze_6 model.off_policy.temporal_summarizer.transformer.layers.2.attention.q_norm.weight model.off_policy.temporal_summarizer.transformer.layers.2.attention.q_norm.bias,layer_norm_14,"float16 (1, 8, 9, 64)",889
+274,off_transformer_2,node_layer_norm_15,LayerNormalization,squeeze_7 model.off_policy.temporal_summarizer.transformer.layers.2.attention.k_norm.weight model.off_policy.temporal_summarizer.transformer.layers.2.attention.k_norm.bias,layer_norm_15,"float16 (1, 8, 9, 64)",892
+275,off_transformer_2,node_transpose_6,Transpose,layer_norm_15,transpose_6,"float16 (1, 8, 64, 9)",895
+276,off_transformer_2,node_matmul_4,MatMul,layer_norm_14 transpose_6,matmul_4,"float16 (1, 8, 9, 9)",898
+277,off_transformer_2,node_mul_16,Mul,matmul_4 scalar_tensor_default,mul_16,"float16 (1, 8, 9, 9)",901
+278,off_transformer_2,node_masked_fill_2,Where,bitwise_not val_330 mul_16,masked_fill_2,"float16 (1, 8, 9, 9)",904
+279,off_transformer_2,node_softmax_2,Softmax,masked_fill_2,softmax_2,"float16 (1, 8, 9, 9)",907
+280,off_transformer_2,node_matmul_5,MatMul,softmax_2 squeeze_8,matmul_5,"float16 (1, 8, 9, 64)",910
+281,off_transformer_2,node_transpose_7,Transpose,matmul_5,transpose_7,"float16 (1, 9, 8, 64)",913
+282,off_transformer_2,node__unsafe_view_4,Reshape,transpose_7 val_264,_unsafe_view_4,"float16 (1, 9, 512)",916
+283,off_transformer_2,node_MatMul_363,MatMul,_unsafe_view_4 val_394,val_395,"float16 (1, 9, 512)",919
+284,off_transformer_2,node_linear_33,Add,val_395 model.off_policy.temporal_summarizer.transformer.layers.2.attention.c_proj.bias,linear_33,"float16 (1, 9, 512)",922
+285,off_transformer_2,node_add_26,Add,add_25 linear_33,add_26,"float16 (1, 9, 512)",925
+286,off_transformer_2,node_layer_norm_16,LayerNormalization,add_26 model.off_policy.temporal_summarizer.transformer.layers.2.mlp.norm.weight model.off_policy.temporal_summarizer.transformer.layers.2.mlp.norm.bias,layer_norm_16,"float16 (1, 9, 512)",928
+287,off_transformer_2,node_MatMul_365,MatMul,layer_norm_16 val_398,val_399,"float16 (1, 9, 1024)",931
+288,off_transformer_2,node_linear_34,Add,val_399 model.off_policy.temporal_summarizer.transformer.layers.2.mlp.c_fc.bias,linear_34,"float16 (1, 9, 1024)",934
+289,off_transformer_2,node_gelu_26,Gelu,linear_34,gelu_26,"float16 (1, 9, 1024)",937
+290,off_transformer_2,node_MatMul_367,MatMul,gelu_26 val_400,val_401,"float16 (1, 9, 512)",940
+291,off_transformer_2,node_linear_35,Add,val_401 model.off_policy.temporal_summarizer.transformer.layers.2.mlp.c_proj.bias,linear_35,"float16 (1, 9, 512)",943
+292,off_transformer_2,node_add_27,Add,add_26 linear_35,add_27,"float16 (1, 9, 512)",946
+293,off_transformer_3,node_layer_norm_17,LayerNormalization,add_27 model.off_policy.temporal_summarizer.transformer.layers.3.attention.norm.weight model.off_policy.temporal_summarizer.transformer.layers.3.attention.norm.bias,layer_norm_17,"float16 (1, 9, 512)",953
+294,off_transformer_3,node_MatMul_369,MatMul,layer_norm_17 val_404,val_405,"float16 (1, 9, 1536)",956
+295,off_transformer_3,node_linear_36,Add,val_405 model.off_policy.temporal_summarizer.transformer.layers.3.attention.c_attn.bias,linear_36,"float16 (1, 9, 1536)",959
+296,off_transformer_3,node_view_13,Reshape,linear_36 val_322,view_13,"float16 (1, 9, 3, 8, 64)",962
+297,off_transformer_3,node_permute_4,Transpose,view_13,permute_4,"float16 (3, 1, 8, 9, 64)",965
+298,off_transformer_3,node_Split_579,Split,permute_4,split_3_split_0 split_3_split_1 split_3_split_2,"float16 (1, 1, 8, 9, 64) | float16 (1, 1, 8, 9, 64) | float16 (1, 1, 8, 9, 64)",968
+299,off_transformer_3,node_squeeze_9,Squeeze,split_3_split_0 val_27,squeeze_9,"float16 (1, 8, 9, 64)",973
+300,off_transformer_3,node_squeeze_10,Squeeze,split_3_split_1 val_27,squeeze_10,"float16 (1, 8, 9, 64)",976
+301,off_transformer_3,node_squeeze_11,Squeeze,split_3_split_2 val_27,squeeze_11,"float16 (1, 8, 9, 64)",979
+302,off_transformer_3,node_layer_norm_18,LayerNormalization,squeeze_9 model.off_policy.temporal_summarizer.transformer.layers.3.attention.q_norm.weight model.off_policy.temporal_summarizer.transformer.layers.3.attention.q_norm.bias,layer_norm_18,"float16 (1, 8, 9, 64)",982
+303,off_transformer_3,node_layer_norm_19,LayerNormalization,squeeze_10 model.off_policy.temporal_summarizer.transformer.layers.3.attention.k_norm.weight model.off_policy.temporal_summarizer.transformer.layers.3.attention.k_norm.bias,layer_norm_19,"float16 (1, 8, 9, 64)",985
+304,off_transformer_3,node_transpose_8,Transpose,layer_norm_19,transpose_8,"float16 (1, 8, 64, 9)",988
+305,off_transformer_3,node_matmul_6,MatMul,layer_norm_18 transpose_8,matmul_6,"float16 (1, 8, 9, 9)",991
+306,off_transformer_3,node_mul_17,Mul,matmul_6 scalar_tensor_default,mul_17,"float16 (1, 8, 9, 9)",994
+307,off_transformer_3,node_masked_fill_3,Where,bitwise_not val_330 mul_17,masked_fill_3,"float16 (1, 8, 9, 9)",997
+308,off_transformer_3,node_softmax_3,Softmax,masked_fill_3,softmax_3,"float16 (1, 8, 9, 9)",1000
+309,off_transformer_3,node_matmul_7,MatMul,softmax_3 squeeze_11,matmul_7,"float16 (1, 8, 9, 64)",1003
+310,off_transformer_3,node_transpose_9,Transpose,matmul_7,transpose_9,"float16 (1, 9, 8, 64)",1006
+311,off_transformer_3,node__unsafe_view_5,Reshape,transpose_9 val_264,_unsafe_view_5,"float16 (1, 9, 512)",1009
+312,off_transformer_3,node_MatMul_384,MatMul,_unsafe_view_5 val_423,val_424,"float16 (1, 9, 512)",1012
+313,off_transformer_3,node_linear_37,Add,val_424 model.off_policy.temporal_summarizer.transformer.layers.3.attention.c_proj.bias,linear_37,"float16 (1, 9, 512)",1015
+314,off_transformer_3,node_add_28,Add,add_27 linear_37,add_28,"float16 (1, 9, 512)",1018
+315,off_transformer_3,node_layer_norm_20,LayerNormalization,add_28 model.off_policy.temporal_summarizer.transformer.layers.3.mlp.norm.weight model.off_policy.temporal_summarizer.transformer.layers.3.mlp.norm.bias,layer_norm_20,"float16 (1, 9, 512)",1021
+316,off_transformer_3,node_MatMul_386,MatMul,layer_norm_20 val_427,val_428,"float16 (1, 9, 1024)",1024
+317,off_transformer_3,node_linear_38,Add,val_428 model.off_policy.temporal_summarizer.transformer.layers.3.mlp.c_fc.bias,linear_38,"float16 (1, 9, 1024)",1027
+318,off_transformer_3,node_gelu_27,Gelu,linear_38,gelu_27,"float16 (1, 9, 1024)",1030
+319,off_transformer_3,node_MatMul_388,MatMul,gelu_27 val_429,val_430,"float16 (1, 9, 512)",1033
+320,off_transformer_3,node_linear_39,Add,val_430 model.off_policy.temporal_summarizer.transformer.layers.3.mlp.c_proj.bias,linear_39,"float16 (1, 9, 512)",1036
+321,off_transformer_3,node_add_29,Add,add_28 linear_39,add_29,"float16 (1, 9, 512)",1039
+322,off_heads,node_select_4,Gather,add_29 val_251,select_4,"float16 (1, 512)",1046
+323,off_heads,node_layer_norm_21,LayerNormalization,select_4 model.off_policy.temporal_hydra.head_mlp.plan.norm.weight model.off_policy.temporal_hydra.head_mlp.plan.norm.bias,layer_norm_21,"float16 (1, 512)",1049
+324,off_heads,node_linear_40,Gemm,layer_norm_21 model.off_policy.temporal_hydra.head_mlp.plan.c_fc.weight,linear_40,"float16 (1, 1024)",1052
+325,off_heads,node_gelu_28,Gelu,linear_40,gelu_28,"float16 (1, 1024)",1055
+326,off_heads,node_linear_41,Gemm,gelu_28 model.off_policy.temporal_hydra.head_mlp.plan.c_proj.weight,linear_41,"float16 (1, 512)",1058
+327,off_heads,node_add_30,Add,linear_41 select_4,add_30,"float16 (1, 512)",1061
+328,off_heads,node_linear_42,Gemm,add_30 model.off_policy.temporal_hydra.final_layer.plan.weight model.off_policy.temporal_hydra.final_layer.plan.bias,linear_42,"float16 (1, 990)",1064
+329,off_heads,node_layer_norm_22,LayerNormalization,select_4 model.off_policy.temporal_hydra.head_mlp.lead.norm.weight model.off_policy.temporal_hydra.head_mlp.lead.norm.bias,layer_norm_22,"float16 (1, 512)",1067
+330,off_heads,node_linear_43,Gemm,layer_norm_22 model.off_policy.temporal_hydra.head_mlp.lead.c_fc.weight,linear_43,"float16 (1, 1024)",1070
+331,off_heads,node_gelu_29,Gelu,linear_43,gelu_29,"float16 (1, 1024)",1073
+332,off_heads,node_linear_44,Gemm,gelu_29 model.off_policy.temporal_hydra.head_mlp.lead.c_proj.weight,linear_44,"float16 (1, 512)",1076
+333,off_heads,node_add_31,Add,linear_44 select_4,add_31,"float16 (1, 512)",1079
+334,off_heads,node_linear_45,Gemm,add_31 model.off_policy.temporal_hydra.final_layer.lead.weight model.off_policy.temporal_hydra.final_layer.lead.bias,linear_45,"float16 (1, 144)",1082
+335,off_heads,node_layer_norm_23,LayerNormalization,select_4 model.off_policy.temporal_hydra.head_mlp.lead_prob.norm.weight model.off_policy.temporal_hydra.head_mlp.lead_prob.norm.bias,layer_norm_23,"float16 (1, 512)",1085
+336,off_heads,node_linear_46,Gemm,layer_norm_23 model.off_policy.temporal_hydra.head_mlp.lead_prob.c_fc.weight,linear_46,"float16 (1, 1024)",1088
+337,off_heads,node_gelu_30,Gelu,linear_46,gelu_30,"float16 (1, 1024)",1091
+338,off_heads,node_linear_47,Gemm,gelu_30 model.off_policy.temporal_hydra.head_mlp.lead_prob.c_proj.weight,linear_47,"float16 (1, 512)",1094
+339,off_heads,node_add_32,Add,linear_47 select_4,add_32,"float16 (1, 512)",1097
+340,off_heads,node_linear_48,Gemm,add_32 model.off_policy.temporal_hydra.final_layer.lead_prob.weight model.off_policy.temporal_hydra.final_layer.lead_prob.bias,linear_48,"float16 (1, 3)",1100
+341,off_heads,node_layer_norm_24,LayerNormalization,select_4 model.off_policy.temporal_hydra.head_mlp.action.norm.weight model.off_policy.temporal_hydra.head_mlp.action.norm.bias,layer_norm_24,"float16 (1, 512)",1103
+342,off_heads,node_linear_49,Gemm,layer_norm_24 model.off_policy.temporal_hydra.head_mlp.action.c_fc.weight,linear_49,"float16 (1, 1024)",1106
+343,off_heads,node_gelu_31,Gelu,linear_49,gelu_31,"float16 (1, 1024)",1109
+344,off_heads,node_linear_50,Gemm,gelu_31 model.off_policy.temporal_hydra.head_mlp.action.c_proj.weight,linear_50,"float16 (1, 512)",1112
+345,off_heads,node_add_33,Add,linear_50 select_4,add_33,"float16 (1, 512)",1115
+346,off_heads,node_linear_51,Gemm,add_33 model.off_policy.temporal_hydra.final_layer.action.weight model.off_policy.temporal_hydra.final_layer.action.bias,linear_51,"float16 (1, 4)",1118
+347,off_heads,node_layer_norm_25,LayerNormalization,select_4 model.off_policy.temporal_hydra.head_mlp.desire_state.norm.weight model.off_policy.temporal_hydra.head_mlp.desire_state.norm.bias,layer_norm_25,"float16 (1, 512)",1121
+348,off_heads,node_linear_52,Gemm,layer_norm_25 model.off_policy.temporal_hydra.head_mlp.desire_state.c_fc.weight,linear_52,"float16 (1, 1024)",1124
+349,off_heads,node_gelu_32,Gelu,linear_52,gelu_32,"float16 (1, 1024)",1127
+350,off_heads,node_linear_53,Gemm,gelu_32 model.off_policy.temporal_hydra.head_mlp.desire_state.c_proj.weight,linear_53,"float16 (1, 512)",1130
+351,off_heads,node_add_34,Add,linear_53 select_4,add_34,"float16 (1, 512)",1133
+352,off_heads,node_linear_54,Gemm,add_34 model.off_policy.temporal_hydra.final_layer.desire_state.weight model.off_policy.temporal_hydra.final_layer.desire_state.bias,linear_54,"float16 (1, 8)",1136
+353,off_heads,node_mul_18,Mul,linear_42 model.off_policy.temporal_hydra.scale_layer.plan.scale,mul_18,"float16 (1, 990)",1139
+354,off_heads,node_mul_19,Mul,linear_45 model.off_policy.temporal_hydra.scale_layer.lead.scale,mul_19,"float16 (1, 144)",1142
+355,off_heads,node_mul_20,Mul,linear_51 model.off_policy.temporal_hydra.scale_layer.action.scale,mul_20,"float16 (1, 4)",1145
+356,on_condition,node_layer_norm_26,LayerNormalization,index model.on_policy.temporal_summarizer.mlp1.norm.weight model.on_policy.temporal_summarizer.mlp1.norm.bias,layer_norm_26,"float16 (1, 9, 1, 512)",1152
+357,on_condition,node_linear_55,MatMul,layer_norm_26 val_450,linear_55,"float16 (1, 9, 1, 1024)",1155
+358,on_condition,node_gelu_33,Gelu,linear_55,gelu_33,"float16 (1, 9, 1, 1024)",1158
+359,on_condition,node_linear_56,MatMul,gelu_33 val_451,linear_56,"float16 (1, 9, 1, 512)",1161
+360,on_condition,node_add_35,Add,linear_56 index,add_35,"float16 (1, 9, 1, 512)",1164
+361,on_condition,node_layer_norm_27,LayerNormalization,add_35 model.on_policy.temporal_summarizer.mlp2.norm.weight model.on_policy.temporal_summarizer.mlp2.norm.bias,layer_norm_27,"float16 (1, 9, 1, 512)",1167
+362,on_condition,node_linear_57,MatMul,layer_norm_27 val_454,linear_57,"float16 (1, 9, 1, 1024)",1170
+363,on_condition,node_gelu_34,Gelu,linear_57,gelu_34,"float16 (1, 9, 1, 1024)",1173
+364,on_condition,node_linear_58,MatMul,gelu_34 val_455,linear_58,"float16 (1, 9, 1, 512)",1176
+365,on_condition,node_add_36,Add,linear_58 add_35,add_36,"float16 (1, 9, 1, 512)",1179
+366,on_condition,node_view_14,Reshape,add_36 val_264,view_14,"float16 (1, 9, 512)",1182
+367,on_condition,node_MatMul_414,MatMul,view_5 val_469,val_470,"float16 (1, 9, 512)",1185
+368,on_condition,node_linear_59,Add,val_470 model.on_policy.temporal_summarizer.desire_encoder.net.0.bias,linear_59,"float16 (1, 9, 512)",1188
+369,on_condition,node_Sigmoid_415,Sigmoid,linear_59,val_471,"float16 (1, 9, 512)",1191
+370,on_condition,node_silu_3,Mul,linear_59 val_471,silu_3,"float16 (1, 9, 512)",1194
+371,on_condition,node_linear_60,MatMul,silu_3 val_472,linear_60,"float16 (1, 9, 512)",1197
+372,on_condition,node_Unsqueeze_417,Unsqueeze,linear_60 val_277,val_473,"float16 (1, 9, 1, 512)",1200
+373,on_condition,node_Expand_419,Expand,val_473 val_279,val_475,"float16 (1, 9, 1, 512)",1203
+374,on_condition,node_repeat_interleave_1,Reshape,val_475 val_284,repeat_interleave_1,"float16 (1, 9, 512)",1206
+375,on_condition,node_linear_61,Gemm,select_2 model.on_policy.temporal_summarizer.traffic_encoder.net.0.weight model.on_policy.temporal_summarizer.traffic_encoder.net.0.bias,linear_61,"float16 (1, 512)",1209
+376,on_condition,node_Sigmoid_424,Sigmoid,linear_61,val_480,"float16 (1, 512)",1212
+377,on_condition,node_silu_4,Mul,linear_61 val_480,silu_4,"float16 (1, 512)",1215
+378,on_condition,node_linear_62,Gemm,silu_4 model.on_policy.temporal_summarizer.traffic_encoder.net.2.weight,linear_62,"float16 (1, 512)",1218
+379,on_condition,node_view_16,Reshape,linear_62 val_234,view_16,"float16 (1, 1, 512)",1221
+380,on_condition,node_linear_63,Gemm,select_3 model.on_policy.temporal_summarizer.action_t_encoder.net.0.weight model.on_policy.temporal_summarizer.action_t_encoder.net.0.bias,linear_63,"float16 (1, 512)",1224
+381,on_condition,node_Sigmoid_430,Sigmoid,linear_63,val_486,"float16 (1, 512)",1227
+382,on_condition,node_silu_5,Mul,linear_63 val_486,silu_5,"float16 (1, 512)",1230
+383,on_condition,node_linear_64,Gemm,silu_5 model.on_policy.temporal_summarizer.action_t_encoder.net.2.weight,linear_64,"float16 (1, 512)",1233
+384,on_condition,node_view_17,Reshape,linear_64 val_234,view_17,"float16 (1, 1, 512)",1236
+385,on_condition,node_add_38,Add,view_14 view_19,add_38,"float16 (1, 9, 512)",1239
+386,on_condition,node_add_39,Add,add_38 repeat_interleave_1,add_39,"float16 (1, 9, 512)",1242
+387,on_condition,node_add_40,Add,add_39 view_16,add_40,"float16 (1, 9, 512)",1245
+388,on_condition,node_add_41,Add,add_40 view_17,add_41,"float16 (1, 9, 512)",1248
+389,on_transformer_0,node_layer_norm_28,LayerNormalization,add_41 model.on_policy.temporal_summarizer.transformer.layers.0.attention.norm.weight model.on_policy.temporal_summarizer.transformer.layers.0.attention.norm.bias,layer_norm_28,"float16 (1, 9, 512)",1255
+390,on_transformer_0,node_MatMul_450,MatMul,layer_norm_28 val_507,val_508,"float16 (1, 9, 1536)",1258
+391,on_transformer_0,node_linear_65,Add,val_508 model.on_policy.temporal_summarizer.transformer.layers.0.attention.c_attn.bias,linear_65,"float16 (1, 9, 1536)",1261
+392,on_transformer_0,node_view_20,Reshape,linear_65 val_322,view_20,"float16 (1, 9, 3, 8, 64)",1264
+393,on_transformer_0,node_permute_5,Transpose,view_20,permute_5,"float16 (3, 1, 8, 9, 64)",1267
+394,on_transformer_0,node_Split_595,Split,permute_5,split_4_split_0 split_4_split_1 split_4_split_2,"float16 (1, 1, 8, 9, 64) | float16 (1, 1, 8, 9, 64) | float16 (1, 1, 8, 9, 64)",1270
+395,on_transformer_0,node_squeeze_12,Squeeze,split_4_split_0 val_27,squeeze_12,"float16 (1, 8, 9, 64)",1275
+396,on_transformer_0,node_squeeze_13,Squeeze,split_4_split_1 val_27,squeeze_13,"float16 (1, 8, 9, 64)",1278
+397,on_transformer_0,node_squeeze_14,Squeeze,split_4_split_2 val_27,squeeze_14,"float16 (1, 8, 9, 64)",1281
+398,on_transformer_0,node_layer_norm_29,LayerNormalization,squeeze_12 model.on_policy.temporal_summarizer.transformer.layers.0.attention.q_norm.weight model.on_policy.temporal_summarizer.transformer.layers.0.attention.q_norm.bias,layer_norm_29,"float16 (1, 8, 9, 64)",1284
+399,on_transformer_0,node_layer_norm_30,LayerNormalization,squeeze_13 model.on_policy.temporal_summarizer.transformer.layers.0.attention.k_norm.weight model.on_policy.temporal_summarizer.transformer.layers.0.attention.k_norm.bias,layer_norm_30,"float16 (1, 8, 9, 64)",1287
+400,on_transformer_0,node_transpose_10,Transpose,layer_norm_30,transpose_10,"float16 (1, 8, 64, 9)",1290
+401,on_transformer_0,node_matmul_8,MatMul,layer_norm_29 transpose_10,matmul_8,"float16 (1, 8, 9, 9)",1293
+402,on_transformer_0,node_mul_21,Mul,matmul_8 scalar_tensor_default,mul_21,"float16 (1, 8, 9, 9)",1296
+403,on_transformer_0,node_masked_fill_4,Where,bitwise_not val_330 mul_21,masked_fill_4,"float16 (1, 8, 9, 9)",1299
+404,on_transformer_0,node_softmax_4,Softmax,masked_fill_4,softmax_4,"float16 (1, 8, 9, 9)",1302
+405,on_transformer_0,node_matmul_9,MatMul,softmax_4 squeeze_14,matmul_9,"float16 (1, 8, 9, 64)",1305
+406,on_transformer_0,node_transpose_11,Transpose,matmul_9,transpose_11,"float16 (1, 9, 8, 64)",1308
+407,on_transformer_0,node__unsafe_view_6,Reshape,transpose_11 val_264,_unsafe_view_6,"float16 (1, 9, 512)",1311
+408,on_transformer_0,node_MatMul_465,MatMul,_unsafe_view_6 val_526,val_527,"float16 (1, 9, 512)",1314
+409,on_transformer_0,node_linear_66,Add,val_527 model.on_policy.temporal_summarizer.transformer.layers.0.attention.c_proj.bias,linear_66,"float16 (1, 9, 512)",1317
+410,on_transformer_0,node_add_42,Add,add_41 linear_66,add_42,"float16 (1, 9, 512)",1320
+411,on_transformer_0,node_layer_norm_31,LayerNormalization,add_42 model.on_policy.temporal_summarizer.transformer.layers.0.mlp.norm.weight model.on_policy.temporal_summarizer.transformer.layers.0.mlp.norm.bias,layer_norm_31,"float16 (1, 9, 512)",1323
+412,on_transformer_0,node_MatMul_467,MatMul,layer_norm_31 val_530,val_531,"float16 (1, 9, 1024)",1326
+413,on_transformer_0,node_linear_67,Add,val_531 model.on_policy.temporal_summarizer.transformer.layers.0.mlp.c_fc.bias,linear_67,"float16 (1, 9, 1024)",1329
+414,on_transformer_0,node_gelu_35,Gelu,linear_67,gelu_35,"float16 (1, 9, 1024)",1332
+415,on_transformer_0,node_MatMul_469,MatMul,gelu_35 val_532,val_533,"float16 (1, 9, 512)",1335
+416,on_transformer_0,node_linear_68,Add,val_533 model.on_policy.temporal_summarizer.transformer.layers.0.mlp.c_proj.bias,linear_68,"float16 (1, 9, 512)",1338
+417,on_transformer_0,node_add_43,Add,add_42 linear_68,add_43,"float16 (1, 9, 512)",1341
+418,residual_action,node_select_7,Gather,add_43 val_251,select_7,"float16 (1, 512)",1348
+419,residual_action,node_Split_601,Split,mul_20,split_5_split_0 split_5_split_1,"float16 (1, 2) | float16 (1, 2)",1351
+420,residual_action,node_linear_69,Gemm,split_5_split_0 model.on_policy.action_encoder.net.0.weight model.on_policy.action_encoder.net.0.bias,linear_69,"float16 (1, 512)",1355
+421,residual_action,node_Sigmoid_470,Sigmoid,linear_69,val_534,"float16 (1, 512)",1358
+422,residual_action,node_silu_6,Mul,linear_69 val_534,silu_6,"float16 (1, 512)",1361
+423,residual_action,node_linear_70,Gemm,silu_6 model.on_policy.action_encoder.net.2.weight,linear_70,"float16 (1, 512)",1364
+424,residual_action,node_add_44,Add,select_7 linear_70,add_44,"float16 (1, 512)",1367
+425,residual_action,node_layer_norm_32,LayerNormalization,add_44 model.on_policy.residual_hydra.head_mlp.residual_action.norm.weight model.on_policy.residual_hydra.head_mlp.residual_action.norm.bias,layer_norm_32,"float16 (1, 512)",1370
+426,residual_action,node_linear_71,Gemm,layer_norm_32 model.on_policy.residual_hydra.head_mlp.residual_action.c_fc.weight,linear_71,"float16 (1, 1024)",1373
+427,residual_action,node_gelu_36,Gelu,linear_71,gelu_36,"float16 (1, 1024)",1376
+428,residual_action,node_linear_72,Gemm,gelu_36 model.on_policy.residual_hydra.head_mlp.residual_action.c_proj.weight,linear_72,"float16 (1, 512)",1379
+429,residual_action,node_add_45,Add,linear_72 add_44,add_45,"float16 (1, 512)",1382
+430,residual_action,node_linear_73,Gemm,add_45 model.on_policy.residual_hydra.final_layer.residual_action.weight model.on_policy.residual_hydra.final_layer.residual_action.bias,linear_73,"float16 (1, 2)",1385
+431,residual_action,node_add_46,Add,split_5_split_0 linear_73,add_46,"float16 (1, 2)",1388
+432,pack_outputs,node_cat_4,Concat,add_46 split_5_split_1,cat_4,"float16 (1, 4)",1395
+433,pack_outputs,node_view_21,Reshape,view_3 val_540,view_21,"float16 (1, 512)",1398
+434,pack_outputs,node_cat_5,Concat,linear_4 linear_5 linear_6 linear_7 linear_8 mul_13 linear_10 linear_9 mul_18 mul_19 linear_48 linear_54 cat_4 view_21 model.pad,cat_5,"float16 (1, 2580)",1401
+435,pack_outputs,node__to_copy_5,Cast,cat_5,outputs,"float32 (1, 2580)",1404
+436,pack_outputs,node_slice_6,Slice,outputs val_544 val_548 val_3 val_3,slice_6,"float32 (1, 512)",1407
+437,pack_outputs,node_unsqueeze_8,Unsqueeze,slice_6 val_27,unsqueeze_8,"float32 (1, 1, 512)",1410
+438,pack_outputs,node_slice_7,Slice,state_feat_q val_3 val_7 val_27 val_3,slice_7,"float32 (127, 1, 512)",1413
+439,pack_outputs,node_cat_6,Concat,slice_7 unsqueeze_8,next_state_feat_q,"float32 (128, 1, 512)",1416

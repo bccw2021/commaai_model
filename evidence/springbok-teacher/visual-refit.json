@@ -1,0 +1,58 @@
+{
+  "mode": "visual",
+  "total": 375039999,
+  "trainable": 14031330,
+  "steps_per_epoch": 31,
+  "lr": 0.00012,
+  "seed": 20261219,
+  "batch": 24,
+  "train": [
+    "0015e2f94f91f4ea43daf124f05fe861",
+    "001fe1e53f1d0bb6652b01e10fe33513",
+    "004ab781e7af5f89bcdcdd056adfa822",
+    "004e356120ecf5d0a7c4e7cafdbdc4fc",
+    "005c5ae841cdf73096aa399309dd57fc",
+    "00a93dcf21a19536c6dd15d36450e15f",
+    "00ca2518124d445f646821a3ccbbefb5",
+    "00cb0bd20e97038445d984dcea18af07",
+    "00da8781440f9218c4d9185b42019950",
+    "00f4bb1d06f056ca8626ead68a498c19",
+    "011e5a324bfa6f44ededccb524b7f7f6",
+    "012ee680306d9bc60fd2918f7947ae28",
+    "014e1307e32d5e840ad1ee0bd194fc1b",
+    "01596da3bb1a94d58fa809fc434a7c4a",
+    "01626ec319b8bbc4723f71d7c0675f77",
+    "016adcfb8ffcd390b54edcc59d80a615",
+    "016e4c561aebdf164af8bfffd3d45ed6",
+    "017a81e0323650dca825b9bd6ea7ce6f",
+    "017e96ac25dd62433825d41f2b0a5873",
+    "0188ae6eb3750edf4efe27849308c862",
+    "019a6a2d4b1039c819415a5e80d0abd2",
+    "019eafe4ab957733cb43cd6b220c181e",
+    "01b487fe0c7db439e1595c9d69d46019",
+    "01b4f2ca8b5deb389d93c936d53b29e4",
+    "01d2eeebf8877924f818f5a6ac567059",
+    "01ef4dfbc240101e74accfcd7cb31b06",
+    "01fb0e88236e6ca78e4d0bdc619edd78",
+    "021dbafdf5aa1b1f4a2d1784c2a88cdc",
+    "02245d32ab556cf53efc55c8ed760bc5",
+    "026190ea895169c58c5b5fe9d2bc7f2e",
+    "0269f712e98a852bfdb177cbe36d5bd5"
+  ],
+  "dev": [],
+  "max_epochs": 14,
+  "gradients": {
+    "temporal": 0.00033415446523576975,
+    "plan": 0.9993509650230408,
+    "action": 0.03602017089724541
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 5.3193397983427975,
+      "grad": 23.16651725769043,
+      "elapsed_s": 1.6673045119969174
+    }
+  ],
+  "peak_gib": 2.876894950866699
+}

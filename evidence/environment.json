@@ -1,0 +1,45 @@
+{
+  "gpu": "NVIDIA GB10",
+  "capability": [
+    12,
+    1
+  ],
+  "platform": "aarch64",
+  "torch": "2.12.1+cu130",
+  "cuda": "13.0",
+  "cudnn": 92000,
+  "ort": "1.25.0",
+  "smoke_mse": [
+    100.88362121582031,
+    92.16941833496094,
+    81.85909271240234,
+    70.41481018066406,
+    58.4296875,
+    46.24736022949219,
+    34.48898696899414,
+    23.450565338134766,
+    14.004701614379883,
+    6.473677635192871
+  ],
+  "ort_providers": [
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "ort_node_counts": {
+    "CUDAExecutionProvider": 438,
+    "CPUExecutionProvider": 1
+  },
+  "cusparseLt_loaded": true,
+  "encoder": [
+    8,
+    32,
+    16,
+    32
+  ],
+  "decoder": [
+    8,
+    128,
+    256,
+    6
+  ]
+}

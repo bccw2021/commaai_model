@@ -1,0 +1,25 @@
+{
+  "encoder_unchanged": true,
+  "policy_updated": true,
+  "steps": 403,
+  "heldout_windows": 384,
+  "targets": 7440,
+  "teacher": "5598609db94054f811d176c6be946ac132905285082cf796a9d713045b32c893",
+  "groups_mps": {
+    "below_2": {
+      "windows": 31,
+      "speed_mae_mps": 0.5339596271514893,
+      "ade5_m": 3.1896499420233275
+    },
+    "2_to_15": {
+      "windows": 158,
+      "speed_mae_mps": 1.3227485418319702,
+      "ade5_m": 5.51014598626255
+    },
+    "above_15": {
+      "windows": 195,
+      "speed_mae_mps": 1.8591759204864502,
+      "ade5_m": 6.346435168797605
+    }
+  }
+}

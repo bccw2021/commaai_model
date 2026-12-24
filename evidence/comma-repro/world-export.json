@@ -1,0 +1,18 @@
+{
+  "scores": {
+    "target_velocity_mse": 0.25596970319747925,
+    "plan_nll": -2.7534518241882324,
+    "plan_xy_33_knots_m": 0.7941571474075317
+  },
+  "max_reload_delta": 0.0,
+  "history_delta": 0.0,
+  "current_delta": 7.625,
+  "quantization": {
+    "Parameter": 464,
+    "Float8Tensor": 112,
+    "NVFP4Tensor": 112
+  },
+  "source": "838729020a58f6b6a6f88e5a6786c08483c7b75f72576045acda05407ef09dd1",
+  "trained_sha": "d37ad8651d11b09cb3eb5030d1863fb223ffa37ede44a292d5b3e9b174c10e51",
+  "quantized_sha": "757b2d7ee0e1cc703a42cf0d9e7ea70111d8e3c682bbd45648cdeaa5836e424e"
+}

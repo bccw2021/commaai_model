@@ -1,0 +1,26 @@
+{
+  "source": "838729020a58f6b6a6f88e5a6786c08483c7b75f72576045acda05407ef09dd1",
+  "revision": "20a7eb27abbf87eaafd15cfee92e33a6276c1185",
+  "params": 3907673922,
+  "parameter_tensors": 688,
+  "connected": 688,
+  "grad_norm": 19.63035774230957,
+  "seconds": 5.769709465093911,
+  "peak_gib": 29.559653282165527,
+  "dim": 2304,
+  "heads": 36,
+  "spatial": 128,
+  "frames": 15,
+  "blocks": 56,
+  "plan_size": [
+    1,
+    990
+  ],
+  "flow_size": [
+    1,
+    15,
+    32,
+    16,
+    32
+  ]
+}

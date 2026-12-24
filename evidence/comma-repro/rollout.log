@@ -1,0 +1,60 @@
+W1219 21:32:59.147000 4173882 torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1219 21:32:59.181000 4173882 torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+/home/canpan_spark_1/commaai_model/.venv/lib/python3.12/site-packages/torch/export/pt2_archive/_package.py:793: UserWarning: The given buffer is not writable, and PyTorch does not support non-writable tensors. This means you can write to the underlying (supposedly non-writable) buffer using the tensor. You may want to copy the buffer to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:1576.)
+  tensor = torch.frombuffer(
+loaded fine-tuned world 757b2d7ee0e1cc703a42cf0d9e7ea70111d8e3c682bbd45648cdeaa5836e424e
+/home/canpan_spark_1/commaai_model/.venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/autograd_cache.py:542: UserWarning: Float8Tensor does not implement _stable_hash_for_caching. For PT2-compatible tensor subclasses, it is recommended to implement _stable_hash_for_caching(self) -> str for stable AOT autograd caching.
+  warn_once(
+/home/canpan_spark_1/commaai_model/.venv/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/autograd_cache.py:542: UserWarning: NVFP4Tensor does not implement _stable_hash_for_caching. For PT2-compatible tensor subclasses, it is recommended to implement _stable_hash_for_caching(self) -> str for stable AOT autograd caching.
+  warn_once(
+springbok-train-0 1 15.2377117395401 [-0.02534998  0.28600088] None
+springbok-train-0 5 15.419005039334296 [-0.02547209 -0.07108407] 2.4626173265049323
+springbok-train-0 10 15.4171658616513 [ 0.09818888 -0.12030642] 1.416255348702272
+springbok-train-0 15 15.354428780451416 [-0.07695366 -0.10522886] 0.06892078937506696
+{'tag': 'springbok-train-0', 'segment': '0015e2f94f91f4ea43daf124f05fe861', 'seed': 20261219, 'explore': True, 'frames': 18, 'scored': 15, 'mean_reward': 1.1880881510537802, 'transitions': 11, 'lag': [0.2716694474220276, 0.5569044947624207]}
+springbok TD3 {'critic_loss': 24.564937591552734, 'actor_loss': -2.417360305786133, 'penalty': 0.03343880921602249, 'actor_norm': 9.342679023742676}
+springbok-train-1 1 12.096170504391193 [-0.09585851 -0.19311133] None
+springbok-train-1 5 12.074973744153976 [ 0.03292023 -0.17579706] 2.7104464384756617
+springbok-train-1 10 11.99620153158903 [ 0.00773721 -0.06294812] 2.3835005879296065
+springbok-train-1 15 11.977833548933265 [-0.09650318  0.01104241] 2.4291360011441974
+{'tag': 'springbok-train-1', 'segment': '00a93dcf21a19536c6dd15d36450e15f', 'seed': 20261220, 'explore': True, 'frames': 18, 'scored': 15, 'mean_reward': 2.433695003142839, 'transitions': 11, 'lag': [0.305559366941452, 0.5119926333427429]}
+springbok TD3 {'critic_loss': 111.60650634765625, 'actor_loss': -4.112332820892334, 'penalty': 0.014176968485116959, 'actor_norm': 0.342220664024353}
+scarab-train-0 1 15.234844779968261 [-0.37559327  0.24251996] None
+scarab-train-0 5 15.41753085553646 [-0.3387705   0.00498462] 2.8114047910372415
+scarab-train-0 10 15.456099310517311 [-0.15506001 -0.07898594] 2.686485508620739
+scarab-train-0 15 15.468571466952561 [-0.3727322   0.09929731] 2.149980352200826
+{'tag': 'scarab-train-0', 'segment': '0015e2f94f91f4ea43daf124f05fe861', 'seed': 20261219, 'explore': True, 'frames': 18, 'scored': 15, 'mean_reward': 2.4742372905762022, 'transitions': 11, 'lag': [0.2716694474220276, 0.5569044947624207]}
+scarab TD3 {'critic_loss': 184.6040496826172, 'actor_loss': -2.143885612487793, 'penalty': 0.03564554080367088, 'actor_norm': 5.108371257781982}
+scarab-train-1 1 12.1127420976758 [-0.1992791   0.05821716] None
+scarab-train-1 5 12.247526550292969 [-0.06256766  0.12712184] 2.9693955112378863
+scarab-train-1 10 12.469532909989356 [-0.00941869  0.21071334] 2.808256449554894
+scarab-train-1 15 12.728230434656142 [-0.03471104  0.29390445] 2.8265456032256284
+{'tag': 'scarab-train-1', 'segment': '00a93dcf21a19536c6dd15d36450e15f', 'seed': 20261220, 'explore': True, 'frames': 18, 'scored': 15, 'mean_reward': 2.847183277785697, 'transitions': 11, 'lag': [0.305559366941452, 0.5119926333427429]}
+scarab TD3 {'critic_loss': 208.7957763671875, 'actor_loss': -4.060944557189941, 'penalty': 0.014385402202606201, 'actor_norm': 1.460976004600525}
+springbok-base 1 17.43031578063965 [-0.00318271  0.00365934] None
+springbok-base 5 17.595074635744098 [-0.00282654  0.00373826] 2.408227853474518
+springbok-base 10 17.634182727709412 [-0.00349768  0.00370273] 2.1973007475680824
+springbok-base 15 17.642661041766406 [-0.0037346   0.00363939] 2.028476599383967
+{'tag': 'springbok-base', 'segment': '01d433251685344f12e0a5a9d1bf0a76', 'seed': 20261319, 'explore': False, 'frames': 18, 'scored': 15, 'mean_reward': 2.2023164204346486, 'transitions': 11, 'lag': [0.30000001192092896, 0.5]}
+springbok-rl 1 17.426980102062224 [-0.02127319 -0.04693032] None
+springbok-rl 5 17.562270427495243 [-0.02094561 -0.0467456 ] 2.3408379791250757
+springbok-rl 10 17.553157396242025 [-0.02177492 -0.04695944] 2.0715691929646596
+springbok-rl 15 17.511264632269743 [-0.02199137 -0.04708046] 1.8180224596104355
+{'tag': 'springbok-rl', 'segment': '01d433251685344f12e0a5a9d1bf0a76', 'seed': 20261319, 'explore': False, 'frames': 18, 'scored': 15, 'mean_reward': 2.070947759585567, 'transitions': 11, 'lag': [0.30000001192092896, 0.5]}
+scarab-mid 1 17.453700065612793 [-0.00808607  0.3583105 ] None
+scarab-mid 5 17.776040291786195 [0.04966222 0.20805985] 2.670172491446866
+scarab-mid 10 17.92822464555502 [0.08578674 0.01656259] 2.4742521833599938
+scarab-mid 15 17.944058522768316 [ 0.00274376 -0.00208336] 2.368653137204329
+{'tag': 'scarab-mid', 'segment': '01d433251685344f12e0a5a9d1bf0a76', 'seed': 20261319, 'explore': False, 'frames': 18, 'scored': 15, 'mean_reward': 2.4910180095172576, 'transitions': 11, 'lag': [0.30000001192092896, 0.5]}
+scarab-rl 1 17.45040123462677 [-0.01686977  0.3082798 ] None
+scarab-rl 5 17.741801023483276 [0.0449374 0.1524316] 2.6097628344098727
+scarab-rl 10 17.85796789377928 [0.08751734 0.0154271 ] 2.414574991087119
+scarab-rl 15 17.874005943164228 [ 0.01304776 -0.02212486] 2.343667306269924
+{'tag': 'scarab-rl', 'segment': '01d433251685344f12e0a5a9d1bf0a76', 'seed': 20261319, 'explore': False, 'frames': 18, 'scored': 15, 'mean_reward': 2.443984462431385, 'transitions': 11, 'lag': [0.30000001192092896, 0.5]}
+final KD 72 0.2251386195421219 0.21831798553466797
+scarab-final 1 17.44982382059097 [-0.01549033  0.29952264] None
+scarab-final 5 17.73929933309555 [0.04859486 0.1464515 ] 2.617154421997017
+scarab-final 10 17.849069692939516 [0.09252449 0.02157815] 2.4507137741515903
+scarab-final 15 17.850766102597113 [0.00652895 0.00975446] 2.3417722646122177
+{'tag': 'scarab-final', 'segment': '01d433251685344f12e0a5a9d1bf0a76', 'seed': 20261319, 'explore': False, 'frames': 18, 'scored': 15, 'mean_reward': 2.452078749386778, 'transitions': 11, 'lag': [0.30000001192092896, 0.5]}
+all stages [('springbok-base', 2.2023164204346486), ('springbok-rl', 2.070947759585567), ('scarab-mid', 2.4910180095172576), ('scarab-rl', 2.443984462431385), ('scarab-final', 2.452078749386778)]

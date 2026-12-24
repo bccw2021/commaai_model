@@ -1,0 +1,25 @@
+{
+  "seed": 20261219,
+  "device": "NVIDIA GB10",
+  "torch": "2.12.1+cu130",
+  "params": {
+    "vision": 349283072,
+    "temporal": 11420160,
+    "plan_head": 1558494,
+    "action_head": 1052676,
+    "point": 2099200,
+    "pose_head": 1059858,
+    "geometry": 407320,
+    "lead_head": 1124496,
+    "lead_prob": 1052163,
+    "lane_prob": 1054728,
+    "unvision": 4779608
+  },
+  "total": 374891775,
+  "epochs": 2,
+  "batch": 8,
+  "steps_per_epoch": 93,
+  "train_segments": 31,
+  "val_segments": 8,
+  "validation_windows": 384
+}

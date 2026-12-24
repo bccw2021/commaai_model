@@ -1,0 +1,9 @@
+{
+  "luma": true,
+  "mirror_geometry": true,
+  "warm_mirror_yaw_gap": 0.0010127313435077667,
+  "causal": true,
+  "finite_blank": true,
+  "shift_px": 9,
+  "max_error_px": 0.011510848999023438
+}

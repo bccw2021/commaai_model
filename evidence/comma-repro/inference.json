@@ -1,0 +1,14 @@
+{
+  "segment": "01d433251685344f12e0a5a9d1bf0a76",
+  "frame": 240,
+  "scarab_fp16_action": [
+    -0.01525115966796875,
+    0.29931640625
+  ],
+  "springbok_td3_action": [
+    -0.021273192018270493,
+    -0.04693031683564186
+  ],
+  "world_pixel_mae": 0.0,
+  "world_plan_max_abs": 0.0
+}

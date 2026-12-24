@@ -1,0 +1,21 @@
+{
+  "params": 375435039,
+  "steps": 248,
+  "joint": "4e1d286186d5fe6de8cc10bc79c594cf1ee6c99e70492eb736a6d3259cf4fc5c",
+  "calibrated": "c5419ccfb0ff82dd2bcc863d614fd352e452563d7428810eb810f51dc7493261",
+  "control": "dd0e28e5edddd239966b9b43eae739ff1ecee614bec78c307348ed63be6e8dc3",
+  "windows": 384,
+  "predictions": {
+    "original": "22321d42200a4853149424c919fb859d7df26b9e3126f3d4d93735707b5ab54a",
+    "joint": "d934862c971c19df545a7944ea3f73a269d74f1219e5a33ba6bebfc96bc93774",
+    "repeat_pair": "010507bae48ca0732b3ce5a5d983aed37edc31d711b24e2712980d1272388ba8",
+    "masked": "f6efcedd776b2798f5750fe0e9f9a03c7f22b1751f7e13940441538d1585992a",
+    "before-calibrated": "9a8e3d97a358cdd5aaaa108eae37e356712d02370c33eaf291ef300600ceebbf",
+    "calibrated": "c6cc455a93e03f03149aad61eb65daed089f6a2ce001f9de2f411c9563cd79e9",
+    "motion-control": "5f1132ab190ef1b393a5e7a17f065408c4d7c28b7698f780177404e4d37cc399"
+  },
+  "calibration_preserves_joint": true,
+  "mirror": true,
+  "causal": true,
+  "parents_preserved": true
+}

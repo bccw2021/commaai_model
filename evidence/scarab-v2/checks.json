@@ -1,0 +1,24 @@
+{
+  "nodes": 440,
+  "tensors": 451,
+  "initializers": 351,
+  "fp32_cpu": {
+    "comparisons": 1804,
+    "max_output_relative_l2": 1.2860437898863712e-06,
+    "normalized_rms_limit": 2e-05,
+    "output_relative_l2_limit": 1e-05
+  },
+  "fp16_cuda": {
+    "comparisons": 1804,
+    "max_output_relative_l2": 0.0012351721324876056,
+    "normalized_rms_limit": 0.02,
+    "output_relative_l2_limit": 0.005
+  },
+  "frames": 7848,
+  "parser_matches": 384,
+  "changed_experiment_keys": [
+    "off_policy.temporal_hydra.final_layer.plan.bias",
+    "off_policy.temporal_hydra.final_layer.plan.weight"
+  ],
+  "passed": true
+}

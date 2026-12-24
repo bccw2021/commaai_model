@@ -1,0 +1,28 @@
+{
+  "segment": "2333e255f1de1fe83ea5975b24a3cc67",
+  "sha256": "962396e7909556af6a9c7bfb7ad6db01a8d2c8da0760379eb71efda004cb3548",
+  "checkpoint": "22843c35-4236-4971-bc3b-934fb0cddfc2/40960/b387361f-2abe-4fd3-b341-2f920dcd4aea/1",
+  "providers": [
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "frames": 960,
+  "skew_ms": 0.016718999972908932,
+  "traffic_convention": [
+    1,
+    0
+  ],
+  "action_t_s": [
+    0.3,
+    0.5
+  ],
+  "warmup": 132,
+  "replay_fps": 69.0681166039523,
+  "first_ms": 2443.880546023138,
+  "ort_ms_mean": 3.07357579200857,
+  "ort_ms_p50": 2.976779011078179,
+  "ort_ms_p95": 3.6316266225185245,
+  "speed_mae_mps": 0.24091473559670362,
+  "mean_xy_error_to_5s_m": 0.7888404371854819,
+  "mean_xy_error_at_2_5s_m": 1.097242368967626
+}
