@@ -1,0 +1,16 @@
+00720cf7 20.1 s
+0045b4fe 26.6 s
+00448d37 33.1 s
+01d43325 39.6 s
+0035732b 46.1 s
+01d02c2e 52.7 s
+013b8cfc 59.2 s
+010be91c 65.8 s
+old {'speed_mae_mps': 1.42891, 'ade5_m': 5.21482, 'fde5_m': 12.33708, 'accel_mae': 0.46288, 'yaw_mae': 0.00638}
+geometry {'speed_mae_mps': 1.57223, 'ade5_m': 5.39479, 'fde5_m': 12.48306, 'accel_mae': 0.40215, 'yaw_mae': 0.00851}
+pose {'speed_mae_mps': 0.32751, 'ade5_m': 2.48318, 'fde5_m': 7.19852, 'accel_mae': 0.27858, 'yaw_mae': 0.00222}
+fusion {'speed_mae_mps': 0.31867, 'ade5_m': 2.57695, 'fde5_m': 7.3614, 'accel_mae': 0.30985, 'yaw_mae': 0.00229}
+raw {'speed_mae_mps': 0.43318, 'ade5_m': 2.81375, 'fde5_m': 7.76017, 'accel_mae': 0.48365, 'yaw_mae': 0.00227}
+speed_swap {'speed_mae_mps': 0.43318, 'ade5_m': 2.53325, 'fde5_m': 7.21154, 'accel_mae': 0.27858, 'yaw_mae': 0.00222}
+hidden {'speed_mae_mps': 0.32751, 'ade5_m': 2.53533, 'fde5_m': 7.33734, 'accel_mae': 0.27858, 'yaw_mae': 0.00222}
+v3 {'speed_mae_mps': 0.32751, 'ade5_m': 2.48318, 'fde5_m': 7.19852, 'accel_mae': 0.27858, 'yaw_mae': 0.00222}

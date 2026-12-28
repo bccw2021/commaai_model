@@ -1,0 +1,47 @@
+{
+  "runs": [
+    {
+      "device": "NVIDIA GB10",
+      "seed": 20261228,
+      "fit_seconds": 30.884044010999787,
+      "train_script_sha": "9f2ff98b264ddba96ac3e6edeb66bcbd806ab523ff5cb27e2eabf918eb82bdd8",
+      "train_windows_sha": "37f340cc8dea355e295a46a06cb8b6463001a17bbb9a779ff69216de74ff93a4",
+      "heads": {
+        "geometry": "f36e4592b35b72ba167e3287fd3b9e86dab50acfdb0ac5d4b280e8991d555226",
+        "pose": "85f03a5ae7fe679dd2a587098d7ed9365c3e6c6ff965c2c2f843e60588b9235d",
+        "fusion": "a8771d0c70a055ab6c9891bd0bb349bdab658e5865548105a06b4a38f8886f36"
+      },
+      "selected": "pose",
+      "model_sha": "47c6cebc6fa5682fc334f5041dff1ecf79efbcf2068fcaf0c1c3b260fe6c886e",
+      "predictions_sha": "e31282341252c9f98900fea82ad572cc76030ab5ea5eb88e25a211d139489192"
+    },
+    {
+      "device": "NVIDIA GB10",
+      "seed": 20261228,
+      "fit_seconds": 28.43247885100027,
+      "train_script_sha": "d9963ba9bee2901fb4c537275b555f308b690eead5d129ad09eb950a530aa863",
+      "train_windows_sha": "37f340cc8dea355e295a46a06cb8b6463001a17bbb9a779ff69216de74ff93a4",
+      "heads": {
+        "geometry": "f36e4592b35b72ba167e3287fd3b9e86dab50acfdb0ac5d4b280e8991d555226",
+        "pose": "85f03a5ae7fe679dd2a587098d7ed9365c3e6c6ff965c2c2f843e60588b9235d",
+        "fusion": "a8771d0c70a055ab6c9891bd0bb349bdab658e5865548105a06b4a38f8886f36"
+      },
+      "selected": "pose",
+      "model_sha": "47c6cebc6fa5682fc334f5041dff1ecf79efbcf2068fcaf0c1c3b260fe6c886e",
+      "predictions_sha": "e31282341252c9f98900fea82ad572cc76030ab5ea5eb88e25a211d139489192"
+    }
+  ],
+  "equal": {
+    "seed": true,
+    "train_windows_sha": true,
+    "heads": true,
+    "selected": true,
+    "model_sha": true,
+    "predictions_sha": true
+  },
+  "v3_max_abs": {
+    "v3_plan": 0.0,
+    "v3_action": 0.0,
+    "v3_speed_scale": 0.0
+  }
+}

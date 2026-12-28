@@ -1,0 +1,23 @@
+NVIDIA GB10 train 31 fold sizes [7, 6, 6, 6, 6]
+geometry fold 1 steps 368 elapsed 1.8
+geometry fold 2 steps 384 elapsed 2.8
+geometry fold 3 steps 384 elapsed 3.9
+geometry fold 4 steps 384 elapsed 5.6
+geometry fold 5 steps 384 elapsed 7.3
+geometry OOF 8 {'speed': 1.737851619720459, 'accel': 0.478806734085083, 'yaw': 0.010823406279087067, 'dx': 3.0055246353149414, 'score': 2.2879865169525146}
+geometry refit 240 steps loss 3.380596876144409 2.5345442295074463
+pose fold 1 steps 368 elapsed 10.2
+pose fold 2 steps 384 elapsed 12.0
+pose fold 3 steps 384 elapsed 13.8
+pose fold 4 steps 384 elapsed 15.7
+pose fold 5 steps 384 elapsed 17.5
+pose OOF 2 {'speed': 0.4665461480617523, 'accel': 0.37331709265708923, 'yaw': 0.002387181157246232, 'dx': 1.054558277130127, 'score': 0.6939774751663208}
+pose refit 60 steps loss 0.9907660484313965 0.8885071277618408
+fusion fold 1 steps 368 elapsed 19.8
+fusion fold 2 steps 384 elapsed 21.9
+fusion fold 3 steps 384 elapsed 24.0
+fusion fold 4 steps 384 elapsed 26.0
+fusion fold 5 steps 384 elapsed 28.1
+fusion OOF 2 {'speed': 0.49331244826316833, 'accel': 0.40528538823127747, 'yaw': 0.0024164970964193344, 'dx': 1.1204794645309448, 'score': 0.7356797456741333}
+fusion refit 60 steps loss 1.1294993162155151 0.9583258628845215
+selected pose seconds 28.43247885100027
