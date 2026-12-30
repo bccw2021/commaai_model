@@ -1,0 +1,32 @@
+NVIDIA GB10 Stage 1 train ADE 2.652177333831787 event counts [227.0, 222.0, 1586.0, 1320.0]
+motion 1 fold 2.9 s
+motion 2 fold 4.5 s
+motion 3 fold 6.2 s
+motion 4 fold 7.8 s
+motion 5 fold 9.4 s
+motion 1 {'ade': 2.6407957077026367, 'fde': 7.1868672370910645, 'brier': 0.07265451550483704, 'score': 3.504791736602783} refit 30
+conv 1 fold 11.4 s
+conv 2 fold 14.1 s
+conv 3 fold 16.8 s
+conv 4 fold 19.1 s
+conv 5 fold 21.0 s
+conv 1 {'ade': 2.76743221282959, 'fde': 7.5613884925842285, 'brier': 0.08221998065710068, 'score': 3.6880109310150146} refit 30
+point 1 fold 22.8 s
+point 2 fold 24.6 s
+point 3 fold 26.4 s
+point 4 fold 27.8 s
+point 5 fold 29.3 s
+point 4 {'ade': 2.399862051010132, 'fde': 5.874386310577393, 'brier': 0.04633534699678421, 'score': 3.0799717903137207} refit 120
+temporal 1 fold 31.8 s
+temporal 2 fold 33.6 s
+temporal 3 fold 35.3 s
+temporal 4 fold 37.1 s
+temporal 5 fold 38.9 s
+temporal 4 {'ade': 2.152041435241699, 'fde': 5.2973432540893555, 'brier': 0.041758399456739426, 'score': 2.7652924060821533} refit 120
+joint 1 fold 41.5 s
+joint 2 fold 43.2 s
+joint 3 fold 44.9 s
+joint 4 fold 46.8 s
+joint 5 fold 48.8 s
+joint 4 {'ade': 2.0363686084747314, 'fde': 5.069835662841797, 'brier': 0.04161251336336136, 'score': 2.6265769004821777} refit 120
+selected joint seconds 49.5637597279856

@@ -1,5 +1,11 @@
 # 在 GB10 上复现 openpilot 1.0 的离线推理与训练环境
 
+## Springbok-V3 第二阶段 · 未来驾驶行为与视觉表征
+
+2026-12-30，继续使用 31 段训练和 8 段验证。保留第一阶段车速与动作，增加视觉时序特征、轨迹修正、起步停车等四项行为预测和 1 秒视觉预测。联合版在原有 384 个窗口的 5 秒 ADE 从 2.483 降至 1.815 米，5 段改善、3 段回退。末点横向误差从 2.918 降至 1.356 米。预训练视觉时序特征贡献较大，ConvNeXt 的独立收益尚不稳定。结果只用于离线研究。
+
+[报告与复跑说明](evidence/springbok-v3-stage2/README.md) · [场景与逐段图](evidence/springbok-v3-stage2/overview.png) · [行为评估](evidence/springbok-v3-stage2/evaluation.json) · [单窗测速](evidence/springbok-v3-stage2/single.json) · [推理入口](scripts/infer_future.py)
+
 ## Springbok-V3 第一阶段 · 视觉车速估计
 
 2026-12-28，继续使用 31 段训练、8 段验证。按整段五折选定 FastViT 位姿头与 GRU 的组合，冻结旧 Springbok 策略，仅训练运动模块。在相同的 384 个验证窗口上，初速 MAE 从 1.429 降至 0.328 m/s，5 秒 ADE 从 5.215 降至 2.483 米，8 段均改善。直接使用已有 Scarab-V2 的原始视觉位姿头时，初速 MAE 为 0.433 m/s。纯几何版未超过旧模型。当前结果仅适用于这批离线样本。
